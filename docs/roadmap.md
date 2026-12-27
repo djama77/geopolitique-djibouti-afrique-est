@@ -65,3 +65,11 @@ Voir [cahier des charges V3](cahier-des-charges-v3.md).
 - [x] Ajouter le catalogue, l’import manuel et la comparaison locale.
 - [ ] Effectuer les tests manuels sur ordinateur et Android.
 - [ ] Ajouter une collecte Internet autorisée, puis la cartographie et l’IA.
+
+
+## Mise à jour — prototype 0.2
+
+- Ajout de `prototype-v02/` : serveur Python local, collecte RSS/Atom à la demande, stockage SQLite, filtres, comparaison manuelle et carte schématique des sources.
+- Démarrage : `python prototype-v02/server.py`, puis ouvrir http://127.0.0.1:8080.
+- À valider : disponibilité des flux, collecte réelle, persistance, affichage mobile et tests de comparaison.
+- Restent à réaliser : qualification des sources, acteurs, analyse IA, géolocalisation des événements, planification, PWA et version Android. Prototype non destiné à une exposition publique.
