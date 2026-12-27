@@ -4,6 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, urljoin
 
+import analyses
 from recherche_locale import search_articles
 from urllib.parse import parse_qs
 
@@ -16,6 +17,7 @@ def connect():
     c.row_factory = sqlite3.Row
     c.execute("CREATE TABLE IF NOT EXISTS articles (url TEXT PRIMARY KEY, titre TEXT, source TEXT, pays TEXT, theme TEXT, date TEXT, resume TEXT, event TEXT, lat REAL, lon REAL)")
     c.execute("CREATE TABLE IF NOT EXISTS fiches (id INTEGER PRIMARY KEY, type TEXT NOT NULL, titre TEXT NOT NULL, contenu TEXT NOT NULL, reference TEXT NOT NULL)")
+    analyses.init(c)
     return c
 
 def collect():
@@ -55,7 +57,9 @@ class Handler(SimpleHTTPRequestHandler):
         raw=json.dumps(obj,ensure_ascii=False).encode()
         self.send_response(status); self.send_header("Content-Type","application/json; charset=utf-8"); self.end_headers(); self.wfile.write(raw)
     def do_GET(self):
-        if self.path.split("?")[0]=="/api/recherche":
+        if self.path=="/api/analyses":
+            with connect() as c: self.reply(analyses.read(c))
+        elif self.path.split("?")[0]=="/api/recherche":
             params = parse_qs(urlparse(self.path).query)
             try:
                 args = {k: params[k][0] for k in ("query","pays","theme","source","debut","fin") if k in params}
@@ -69,7 +73,15 @@ class Handler(SimpleHTTPRequestHandler):
         elif self.path.startswith("/api/"): self.reply({"error":"Route inconnue"},404)
         else: super().do_GET()
     def do_POST(self):
-        if self.path=="/api/fiches":
+        if self.path=="/api/analyses":
+            try:
+                n=int(self.headers.get("Content-Length","0"))
+                if not 0<n<=30000: raise ValueError("Taille invalide")
+                d=json.loads(self.rfile.read(n))
+                with connect() as c: analyses.save(c,d)
+                self.reply({"ok":True})
+            except (ValueError,TypeError,AttributeError): self.reply({"error":"Analyse invalide"},400)
+        elif self.path=="/api/fiches":
             try:
                 n=int(self.headers.get("Content-Length","0"))
                 if not 0<n<=12000: raise ValueError("Taille invalide")
