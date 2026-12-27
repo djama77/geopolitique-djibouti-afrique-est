@@ -20,3 +20,9 @@
 - Difficultés et décisions :
 - Prochaine tâche :
 - Commit :
+
+## Séance 003 — Extension V3
+- Réalisé : spécification des modules 17 à 20, adaptations des modules existants et garde-fous.
+- Document : [Cahier des charges V3](../cahier-des-charges-v3.md).
+- Décision : conserver la numérotation initiale ; ajouter quatre modules sans supprimer les précédents.
+- Prochaine tâche : qualifier les sources candidates et définir les données du prototype. Aucun module nouveau n'est encore développé.
