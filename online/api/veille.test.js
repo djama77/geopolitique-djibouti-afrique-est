@@ -78,3 +78,12 @@ test("retient un résultat GDELT sur Djibouti", () => {
   assert.equal(item.priority, "Djibouti");
   assert.equal(item.source, "bbc.com");
 });
+
+test("écarte les sujets généraux sur le Soudan sans lien central avec la Corne", () => {
+  const result = veille.scoreArticle({ title: "Sudan war expands in eastern regions", description: "Humanitarian crisis in Khartoum." });
+  assert.equal(result.score, 0);
+});
+test("déduplique aussi les titres strictement identiques provenant de plusieurs flux", () => {
+  const items = [{ lien: "https://a.example/news", titre: "Djibouti regional diplomacy" }, { lien: "https://b.example/news", titre: "Djibouti regional diplomacy" }];
+  assert.equal(veille.deduplicate(items).length, 1);
+});
