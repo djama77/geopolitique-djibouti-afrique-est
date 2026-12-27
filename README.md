@@ -236,3 +236,8 @@ Détail complet : [Cahier des charges V3](docs/cahier-des-charges-v3.md).
 - [Maquette fonctionnelle V1](docs/maquettes/tableau-de-bord-v1.md) : spécification ordinateur et Android.
 
 Prochaine étape : valider ces propositions, compléter la qualification des sources, puis initialiser le prototype. Aucun moteur de collecte ni application n’est encore déployé.
+
+## 20. Prototype local 0.1 — séance 004
+[Ouvrir le prototype](prototype/index.html) · [Guide de démarrage](prototype/README.md)
+
+Interface responsive avec veille locale, filtres, ajout manuel et comparaison de publications. Données de démonstration fictives, stockage navigateur. Pas encore de collecte Internet, carte, IA ou application Android native. Tests manuels à réaliser.
