@@ -96,3 +96,12 @@ test("conserve les articles GDELT en somali", () => {
   const item = recherche.mapArticle({ title: "Somalia political update", url: "https://example.org/a", language: "Somali" });
   assert.equal(item.langue, "Somali");
 });
+
+test("écarte un résultat sportif mentionnant Djibouti", () => {
+  const item = veille.normalizeItem({ title: "Djibouti vs South Sudan: win 2-0 – Africa Cup of Nations", link: "https://example.org/sport" }, "Test");
+  assert.equal(item, null);
+});
+test("ne rejette pas une analyse géopolitique mentionnant un match diplomatique", () => {
+  const item = veille.normalizeItem({ title: "Djibouti hosts regional diplomatic talks", link: "https://example.org/politics" }, "Test");
+  assert.ok(item);
+});
