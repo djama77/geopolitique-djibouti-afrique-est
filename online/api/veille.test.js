@@ -111,3 +111,8 @@ test("extrait le nom du média depuis le titre Google News", () => {
   assert.equal(result.title, "Djibouti signs new regional deal");
   assert.equal(result.publisher, "Reuters");
 });
+
+test("écarte un portrait sportif même si le titre mentionne un enjeu sécuritaire", () => {
+  const item = veille.normalizeItem({ title: "La championne somalienne ciblée par Al-Shabab", link: "https://example.org/portrait" }, "Test");
+  assert.equal(item, null);
+});
