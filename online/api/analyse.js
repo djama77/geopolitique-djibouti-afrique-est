@@ -27,7 +27,8 @@ Extrait fourni par le flux : ${articleDescription}\n\nAutres publications repér
     const response = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
       headers: { "Authorization": "Bearer " + process.env.OPENAI_API_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: process.env.OPENAI_MODEL || "gpt-4.1-mini", input: prompt, max_output_tokens: 1800 }),\n      signal: AbortSignal.timeout(25000)
+      body: JSON.stringify({ model: process.env.OPENAI_MODEL || "gpt-4.1-mini", input: prompt, max_output_tokens: 1800 ),
+      signal: AbortSignal.timeout(25000)
     });
     const data = await response.json();
     if (!response.ok) return res.status(502).json({ error: "Le fournisseur IA a refusé la requête ou est indisponible." });
