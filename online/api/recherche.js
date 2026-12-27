@@ -30,11 +30,11 @@ module.exports = async (req, res) => {
   endpoint.searchParams.set("timespan", "7d");
   try {
     const response = await fetch(endpoint, { headers: { "User-Agent": "GeoDjiboutiAI/0.3" } });
-    if (!response.ok) { const detail = (await response.text()).slice(0, 180); console.error("GDELT upstream error", response.status, detail); return res.status(502).json({ error: "Le moteur de veille internationale est momentanément indisponible.", upstream_status: response.status }); }
+    if (!response.ok) { const detail = (await response.text()).slice(0, 180); console.error("GDELT upstream error", response.status, detail); if (response.status === 429) { res.setHeader("Retry-After", "60"); res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=300"); return res.status(503).json({ error: "Le moteur de presse applique une limite temporaire. La veille RSS reste disponible ; réessayez dans une minute.", code: "UPSTREAM_RATE_LIMITED", retry_after_seconds: 60 }); } return res.status(502).json({ error: "Le moteur de veille internationale est momentanément indisponible.", upstream_status: response.status }); }
     const data = await response.json();
     const articles = deduplicate((data.articles || []).map(mapArticle).filter(Boolean));
     articles.sort((a,b) => Number(b.priority === "Djibouti") - Number(a.priority === "Djibouti") || b.score-a.score || (Date.parse(b.date)||0)-(Date.parse(a.date)||0));
-    res.setHeader("Cache-Control", "s-maxage=180, stale-while-revalidate=300");
+    res.setHeader("Cache-Control", "s-maxage=600, stale-while-revalidate=1800");
     return res.status(200).json({ collecte: new Date().toISOString(), moteur: "GDELT DOC", periode: "7 derniers jours", total: articles.length, articles });
   } catch {
     return res.status(502).json({ error: "Impossible de joindre le moteur de veille internationale." });
