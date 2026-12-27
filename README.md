@@ -264,3 +264,10 @@ Le dossier `prototype-v03/` reprend la veille RSS, SQLite, les filtres et la com
 ## Revue de validation 0.3 — 27 décembre 2026
 
 [Rapport de validation](docs/validation-0.3.md). Revue statique effectuée ; validation définitive en attente des tests d’exécution et de la décision du porteur. Ne pas exposer le serveur de démonstration sur Internet. La version 0.3 ne constitue pas la livraison de l’IA ni de l’application Android.
+
+
+## Reprise — cahier des charges consolidé V3
+
+[Référentiel des 20 modules et plan de reprise](docs/reprise-cahier-des-charges-consolide-v3.md).
+
+Le prototype 0.3 reste la base de travail. Prochaine étape : tests d’exécution et qualification des sources avant développement supplémentaire. Les modules non testés ne sont pas considérés comme validés.
