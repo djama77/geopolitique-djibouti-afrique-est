@@ -35,3 +35,8 @@ Depuis la racine : `python prototype-v02/server.py`, puis ouvrir http://127.0.0.
 
 ## Journal de reprise
 À chaque session, consulter README.md, docs/roadmap.md et docs/journal/journal-projet.md. Enregistrer les modifications, tests réalisés, limites et prochaine tâche avant de terminer.
+
+
+## Point de reprise — prototype 0.3
+
+Le dossier `prototype-v03/` reprend la veille RSS, SQLite, les filtres et la comparaison de la 0.2. Il ajoute des fiches manuelles acteurs et scénarios avec références. Démarrage : `python prototype-v03/server.py`, puis http://127.0.0.1:8080. Base distincte de la 0.2 : aucune migration automatique. Tests d'exécution et validation utilisateur à effectuer. Pas encore d'IA automatique ni d'application Android installable. Prochaine tâche : tester la collecte, les fiches et la persistance, puis préparer la migration et l'interface Android.
