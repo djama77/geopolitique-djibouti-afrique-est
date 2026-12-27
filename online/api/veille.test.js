@@ -62,3 +62,19 @@ test("l’API d’analyse rejette un domaine externe non autorisé", async () =>
   if (previous === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previous;
   assert.equal(response.code, 400);
 });
+
+const recherche = require("./recherche");
+test("convertit correctement une date GDELT", () => {
+  assert.equal(recherche.parseDate("20261227T101530Z"), "2026-12-27T10:15:30.000Z");
+});
+test("rejette une date GDELT invalide", () => {
+  assert.equal(recherche.parseDate("date-invalide"), "");
+});
+test("ne retient pas un résultat GDELT sans lien avec le périmètre", () => {
+  assert.equal(recherche.mapArticle({ title: "Global art festival", url: "https://example.org/a" }), null);
+});
+test("retient un résultat GDELT sur Djibouti", () => {
+  const item = recherche.mapArticle({ title: "Djibouti and regional maritime security", url: "https://www.bbc.com/news/example", seendate: "20261227T101530Z", domain: "bbc.com" });
+  assert.equal(item.priority, "Djibouti");
+  assert.equal(item.source, "bbc.com");
+});
