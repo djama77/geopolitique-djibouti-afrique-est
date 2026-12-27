@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoDjibouti AI — Prototype</title><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>GeoDjibouti AI</h1><p>Observatoire géopolitique régional · Prototype 0.1</p></header>
+<main><p class="notice">Données locales de démonstration, fictives. Aucune collecte Internet ni IA connectée.</p>
+<nav><button data-view="veille">Veille</button><button data-view="sources">Sources</button><button data-view="analyse">Comparaison</button></nav>
+<section id="stats"></section>
+<section id="veille"><h2>Veille géopolitique</h2><label>Recherche <input id="q" placeholder="Titre, pays, thème"></label><label>Pays <select id="pays"><option value="">Tous</option></select></label><label>Thème <select id="theme"><option value="">Tous</option></select></label><div id="results"></div></section>
+<section id="sources" hidden><h2>Catalogue des sources</h2><div id="sourceList"></div><h3>Ajouter une source</h3><form id="sourceForm"><label>Nom <input name="nom" required></label><label>URL <input name="url" type="url" required></label><button>Enregistrer</button></form></section>
+<section id="analyse" hidden><h2>Comparaison des publications</h2><p>Sélectionner un événement pour comparer ses publications.</p><select id="event"></select><div id="comparison"></div></section>
+<section><h2>Importer une publication</h2><form id="pubForm"><label>Titre <input name="titre" required></label><label>Source <select name="source" id="sourceSelect"></select></label><label>URL <input name="url" type="url" required></label><label>Pays <input name="pays" required></label><label>Thème <input name="theme" required></label><label>Date de publication <input name="date" type="date" required></label><label>Événement (identifiant commun) <input name="event" required></label><label>Résumé autorisé <textarea name="resume"></textarea></label><button>Enregistrer</button></form><p id="status" role="status"></p></section>
+</main><script src="app.js"></script></body></html>
