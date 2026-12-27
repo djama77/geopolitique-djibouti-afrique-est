@@ -1,0 +1,42 @@
+const { scoreArticle, canonicalUrl, deduplicate } = require("./veille");
+
+const regionQuery = '(Djibouti OR Djiboutian OR "Port of Djibouti" OR Ethiopia OR Ethiopian OR Somalia OR Somali OR Somaliland OR Eritrea OR Eritrean OR "Horn of Africa" OR "Red Sea" OR "Gulf of Aden" OR "Bab el-Mandeb" OR IGAD)';
+function parseDate(value) {
+  if (!value) return "";
+  const match = String(value).match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/);
+  return match ? new Date(Date.UTC(+match[1], +match[2]-1, +match[3], +match[4], +match[5], +match[6])).toISOString() : "";
+}
+function mapArticle(item) {
+  const lien = canonicalUrl(item.url);
+  const titre = String(item.title || "").trim();
+  if (!lien || !titre) return null;
+  const relevance = scoreArticle({ title: titre, description: "" });
+  if (!relevance.score) return null;
+  return { titre, lien, date: parseDate(item.seendate), description: "", source: item.domain || "Presse internationale (GDELT)", topics: relevance.topics, score: relevance.score, priority: relevance.djibouti ? "Djibouti" : "Régional", langue: item.language || "" };
+}
+module.exports = async (req, res) => {
+  if (req.method !== "GET") return res.status(405).json({ error: "Méthode non autorisée" });
+  const q = typeof req.query?.q === "string" ? req.query.q.trim().slice(0, 80) : "";
+  if (q && !/^[\p{L}\p{N}\s'’.-]+$/u.test(q)) return res.status(400).json({ error: "La recherche contient des caractères non autorisés." });
+  const query = q ? `(${regionQuery}) AND "${q}"` : regionQuery;
+  const endpoint = new URL("https://api.gdeltproject.org/api/v2/doc/doc");
+  endpoint.searchParams.set("query", query);
+  endpoint.searchParams.set("mode", "ArtList");
+  endpoint.searchParams.set("format", "json");
+  endpoint.searchParams.set("maxrecords", "50");
+  endpoint.searchParams.set("sort", "HybridRel");
+  endpoint.searchParams.set("timespan", "7d");
+  try {
+    const response = await fetch(endpoint, { headers: { "User-Agent": "GeoDjiboutiAI/0.3" } });
+    if (!response.ok) return res.status(502).json({ error: "Le moteur de veille internationale est momentanément indisponible." });
+    const data = await response.json();
+    const articles = deduplicate((data.articles || []).map(mapArticle).filter(Boolean));
+    articles.sort((a,b) => Number(b.priority === "Djibouti") - Number(a.priority === "Djibouti") || b.score-a.score || (Date.parse(b.date)||0)-(Date.parse(a.date)||0));
+    res.setHeader("Cache-Control", "s-maxage=180, stale-while-revalidate=300");
+    return res.status(200).json({ collecte: new Date().toISOString(), moteur: "GDELT DOC", periode: "7 derniers jours", total: articles.length, articles });
+  } catch {
+    return res.status(502).json({ error: "Impossible de joindre le moteur de veille internationale." });
+  }
+};
+module.exports.parseDate = parseDate;
+module.exports.mapArticle = mapArticle;
