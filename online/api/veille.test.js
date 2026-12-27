@@ -105,3 +105,9 @@ test("ne rejette pas une analyse géopolitique mentionnant un match diplomatique
   const item = veille.normalizeItem({ title: "Djibouti hosts regional diplomatic talks", link: "https://example.org/politics" }, "Test");
   assert.ok(item);
 });
+
+test("extrait le nom du média depuis le titre Google News", () => {
+  const result = recherche.extractPublisher("Djibouti signs new regional deal - Reuters");
+  assert.equal(result.title, "Djibouti signs new regional deal");
+  assert.equal(result.publisher, "Reuters");
+});
