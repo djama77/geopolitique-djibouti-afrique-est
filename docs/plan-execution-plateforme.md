@@ -23,6 +23,13 @@
 - Ajout de tests Node natifs sur la pertinence, la normalisation des URL, la sécurité du schéma, l’extraction RSS et le dédoublonnage.
 - Le nettoyage du HTML renvoyé par le modèle IA n’autorise plus les attributs HTML ni les balises actives.
 
+## Quatrième tranche de fiabilisation
+- Le filtre exige maintenant au moins un thème central (Djibouti, Éthiopie, Somalie, Érythrée, Corne, mer Rouge, Afrique de l’Est ou IGAD). Les sujets génériques sur le Soudan ou le Kenya ne sont plus retenus sans lien central explicite.
+- Les résultats GDELT sont limités aux langues française, anglaise, somalie et arabe lorsque la langue est fournie.
+- Les résultats de recherche externe sont marqués « À vérifier » ; leur présence dans l’index n’équivaut pas à une validation éditoriale.
+- Les titres strictement identiques sont dédoublonnés même lorsque les URL diffèrent.
+- Le tableau de veille classe les articles portant sur Djibouti avant les autres résultats et indique la nature de la source.
+
 ## Troisième tranche codée dans cette branche
 - Ajout d’une recherche de presse internationale via le moteur public GDELT DOC, limitée à une requête régionale ciblant Djibouti et les pays/enjeux voisins.
 - Recherche sur les sept derniers jours, résultats normalisés, filtrés par pertinence et dédoublonnés ; Djibouti est classé en priorité.
@@ -43,7 +50,7 @@ Dans Vercel, définir `OPENAI_API_KEY` comme variable secrète. Optionnel : `OPE
 - Le filtrage géographique par mots-clés est une première barrière, pas une classification sémantique parfaite ; il doit être renforcé côté collecte et testé.
 - L’endpoint IA ne télécharge pas le texte intégral des articles. La recherche GDELT fournit des références (titre, URL, domaine et date) ; elle ne constitue pas une vérification des faits ni un accès garanti au texte intégral. La synthèse doit signaler ces limites.
 - Pas encore de base de données hébergée, de planificateur de collecte ni d’historique multi-utilisateur.
-- Les tests automatisés et le contrôle de sécurité doivent précéder la mise en production.
+- Les tests automatisés et le contrôle de sécurité doivent précéder la mise en production. La recherche GDELT doit être surveillée pour les faux positifs ; les résultats restent à vérifier par un analyste.
 
 ## Gouvernance Git
 - Branche de travail : `develop/geodjibouti-ai-platform`.
