@@ -18,6 +18,22 @@ function mapArticle(item) {
   if (!relevance.score) return null;
   return { titre, lien, date: parseDate(item.seendate), description: "", source: item.domain || "Presse internationale (GDELT)", topics: relevance.topics, score: relevance.score, priority: relevance.djibouti ? "Djibouti" : "Régional", langue: language, source_status: "À vérifier" };
 }
+function extractPublisher(rawTitle) {
+  const title = String(rawTitle || "").trim();
+  const separators = [" - ", " – ", " — "];
+  let position = -1;
+  let separator = "";
+  for (const candidate of separators) {
+    const found = title.lastIndexOf(candidate);
+    if (found > position) { position = found; separator = candidate; }
+  }
+  if (position > 15) {
+    const publisher = title.slice(position + separator.length).trim();
+    const headline = title.slice(0, position).trim();
+    if (publisher && publisher.length <= 70 && headline.length > 15) return { title: headline, publisher };
+  }
+  return { title, publisher: "Éditeur à vérifier" };
+}
 async function googleNewsFallback(q) {
   const searchTerms = ["Djibouti", "Ethiopia", "Somalia", '"Horn of Africa"'];
   const collected = [];
@@ -30,8 +46,9 @@ async function googleNewsFallback(q) {
     try {
       const feed = await parser.parseURL(url.toString());
       for (const item of feed.items || []) {
-        const source = item.source && item.source.title ? item.source.title : "Google News — éditeur à vérifier";
-        const mapped = normalizeItem(item, source);
+        const extracted = extractPublisher(item.title);
+        const source = item.source && item.source.title ? item.source.title : extracted.publisher;
+        const mapped = normalizeItem({ ...item, title: extracted.title }, source);
         if (mapped) collected.push({ ...mapped, source_status: "À vérifier" });
       }
     } catch (error) {
@@ -80,3 +97,4 @@ module.exports = async (req, res) => {
 module.exports.parseDate = parseDate;
 module.exports.mapArticle = mapArticle;
 module.exports.googleNewsFallback = googleNewsFallback;
+module.exports.extractPublisher = extractPublisher;
