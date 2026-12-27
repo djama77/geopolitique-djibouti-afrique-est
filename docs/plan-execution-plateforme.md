@@ -32,6 +32,12 @@
 - Les titres de Google News sont séparés de leur suffixe média lorsque celui-ci est disponible ; le nom de l’éditeur est affiché, mais la source reste signalée comme non qualifiée.
 - Les contenus manifestement sportifs ou culturels sont exclus du corpus géopolitique.
 
+## Cinquième tranche — comparaison documentaire
+- Lorsqu’un article est sélectionné, l’interface repère jusqu’à cinq publications associées dans les résultats déjà chargés, en privilégiant des médias différents.
+- Ces références sont affichées avec leur éditeur, date et statut de qualification ; elles sont transmises à l’API d’analyse (maximum six) pour contextualiser la synthèse.
+- Le prompt demande de distinguer confirmations indépendantes et reprises d’une même dépêche, et traite les titres/extraits comme des données non fiables.
+- L’API accepte les URL Google News HTTPS en plus des domaines média approuvés ; les URL associées sont validées au format HTTPS avant transmission.
+
 ## Troisième tranche codée dans cette branche
 - Ajout d’une recherche de presse internationale via GDELT DOC, avec un flux Google News RSS en secours lorsque le moteur principal est temporairement limité. La recherche cible Djibouti et les pays/enjeux voisins.
 - Recherche sur les sept derniers jours, résultats normalisés, filtrés par pertinence et dédoublonnés ; Djibouti est classé en priorité.
