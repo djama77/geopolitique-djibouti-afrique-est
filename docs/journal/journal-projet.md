@@ -32,3 +32,9 @@
 - Proposition du modèle de données V1 et maquette fonctionnelle du tableau de bord.
 - À valider : périmètre, sources, modèle et maquette. Aucun développement applicatif effectué.
 - Suite : compléter la qualification puis initialiser le prototype.
+
+## Séance 004 — Prototype local 0.1
+- Créés : prototype/index.html, style.css, app.js et guide de démarrage.
+- Fonctions : recherche locale, filtres, sources, import manuel, comparaison par événement, stockage navigateur.
+- Limites : données fictives ; aucune collecte Internet, IA ou carte. Tests manuels non effectués.
+- Suite : tester sur ordinateur et Android, puis intégrer la collecte autorisée.
