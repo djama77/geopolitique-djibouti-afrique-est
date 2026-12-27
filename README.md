@@ -241,3 +241,11 @@ Prochaine étape : valider ces propositions, compléter la qualification des sou
 [Ouvrir le prototype](prototype/index.html) · [Guide de démarrage](prototype/README.md)
 
 Interface responsive avec veille locale, filtres, ajout manuel et comparaison de publications. Données de démonstration fictives, stockage navigateur. Pas encore de collecte Internet, carte, IA ou application Android native. Tests manuels à réaliser.
+
+
+## Mise à jour — prototype 0.2
+
+- Ajout de `prototype-v02/` : serveur Python local, collecte RSS/Atom à la demande, stockage SQLite, filtres, comparaison manuelle et carte schématique des sources.
+- Démarrage : `python prototype-v02/server.py`, puis ouvrir http://127.0.0.1:8080.
+- À valider : disponibilité des flux, collecte réelle, persistance, affichage mobile et tests de comparaison.
+- Restent à réaliser : qualification des sources, acteurs, analyse IA, géolocalisation des événements, planification, PWA et version Android. Prototype non destiné à une exposition publique.
