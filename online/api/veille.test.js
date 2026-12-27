@@ -116,3 +116,8 @@ test("écarte un portrait sportif même si le titre mentionne un enjeu sécurita
   const item = veille.normalizeItem({ title: "La championne somalienne ciblée par Al-Shabab", link: "https://example.org/portrait" }, "Test");
   assert.equal(item, null);
 });
+
+test("écarte un contenu touristique sans portée géopolitique", () => {
+  const item = veille.normalizeItem({ title: "Above the Clouds: Asmara, Eritrea Sunlit Sky Island", link: "https://example.org/travel" }, "Test");
+  assert.equal(item, null);
+});
