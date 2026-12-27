@@ -19,20 +19,28 @@ function mapArticle(item) {
   return { titre, lien, date: parseDate(item.seendate), description: "", source: item.domain || "Presse internationale (GDELT)", topics: relevance.topics, score: relevance.score, priority: relevance.djibouti ? "Djibouti" : "Régional", langue: language, source_status: "À vérifier" };
 }
 async function googleNewsFallback(q) {
-  const search = `(${regionQuery}) ${q ? `"${q}"` : ""} when:7d`.trim();
-  const url = new URL("https://news.google.com/rss/search");
-  url.searchParams.set("q", search);
-  url.searchParams.set("hl", "en-US");
-  url.searchParams.set("gl", "US");
-  url.searchParams.set("ceid", "US:en");
-  const feed = await parser.parseURL(url.toString());
-  const articles = deduplicate((feed.items || []).map(item => {
-    const source = item.source && item.source.title ? item.source.title : "Google News — éditeur à vérifier";
-    const mapped = normalizeItem(item, source);
-    return mapped ? { ...mapped, source_status: "À vérifier" } : null;
-  }).filter(Boolean));
+  const searchTerms = ["Djibouti", "Ethiopia", "Somalia", "Eritrea", '"Horn of Africa"', '"Red Sea"', '"Gulf of Aden"'];
+  const feeds = await Promise.all(searchTerms.map(async term => {
+    const url = new URL("https://news.google.com/rss/search");
+    url.searchParams.set("q", `${term} ${q || ""} when:7d`.trim());
+    url.searchParams.set("hl", "en-US");
+    url.searchParams.set("gl", "US");
+    url.searchParams.set("ceid", "US:en");
+    try {
+      const feed = await parser.parseURL(url.toString());
+      return (feed.items || []).map(item => {
+        const source = item.source && item.source.title ? item.source.title : "Google News — éditeur à vérifier";
+        const mapped = normalizeItem(item, source);
+        return mapped ? { ...mapped, source_status: "À vérifier" } : null;
+      }).filter(Boolean);
+    } catch (error) {
+      console.error("Google News RSS query failed", term, error && error.message);
+      return [];
+    }
+  }));
+  const articles = deduplicate(feeds.flat());
   articles.sort((a,b) => Number(b.priority === "Djibouti") - Number(a.priority === "Djibouti") || b.score-a.score || (Date.parse(b.date)||0)-(Date.parse(a.date)||0));
-  return articles;
+  return articles.slice(0, 60);
 }
 module.exports = async (req, res) => {
   if (req.method !== "GET") return res.status(405).json({ error: "Méthode non autorisée" });
