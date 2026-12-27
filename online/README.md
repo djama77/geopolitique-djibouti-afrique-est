@@ -1,2 +1,38 @@
-# Version en ligne
-Déployer le répertoire `online` comme racine Vercel. API serveur RSS et interface responsive. Aucun serveur local requis. Les flux doivent être qualifiés avant diffusion publique. Prototype sans stockage persistant ni IA : ces fonctions restent à intégrer avec une base hébergée et un fournisseur configuré.
+# GeoDjibouti AI — version en ligne
+
+## Déploiement Vercel
+- Projet Vercel : `geodjibouti-ai-platform`.
+- Dépôt lié : `djama77/geopolitique-djibouti-afrique-est`.
+- Répertoire racine Vercel : `online`.
+- Runtime : Node.js 20.x.
+- Région des fonctions : Paris (`cdg1`).
+- Branche de production Vercel : `main`.
+- La branche `develop/geodjibouti-ai-platform` sert aux déploiements Preview ; ne pas la promouvoir en production avant validation.
+
+## Variables d’environnement
+- `OPENAI_API_KEY` : obligatoire pour l’analyse IA (secret serveur).
+- `OPENAI_MODEL` : facultatif, modèle de génération à utiliser.
+- `GDELT_ALLOWED_DOMAINS` : facultatif, domaines de médias approuvés séparés par des virgules.
+
+Ne jamais placer de secret dans le code navigateur, dans ce dépôt ou dans les paramètres publics.
+
+## Fonctionnalités actuelles
+- Veille RSS BBC Afrique et ONU Info Afrique.
+- Filtrage lexical de la région, score thématique et priorité Djibouti.
+- Recherche presse internationale GDELT sur les sept derniers jours.
+- Lecture des métadonnées et ouverture de l’article chez l’éditeur.
+- Analyse IA à la demande à partir du titre et de l’extrait disponible.
+
+## Limites
+- Les flux RSS configurés ne couvrent pas encore toute la presse régionale.
+- GDELT indexe des références et ne garantit ni l’accès au texte intégral ni la vérification des faits.
+- L’analyse IA n’extrait pas le contenu complet des pages ; elle doit indiquer les limites documentaires.
+- Pas encore de base de données hébergée, d’historique persistant, de collecte planifiée ni d’alertes.
+- L’application n’est pas déclarée prête pour la production tant que les tests, les sources et la configuration IA ne sont pas validés.
+
+## Développement et tests
+Dans ce dossier :
+- `npm install`
+- `npm run check`
+
+Le workflow GitHub Actions exécute automatiquement les vérifications sur les commits de la branche de développement et les Pull Requests vers `main`.
