@@ -1,0 +1,25 @@
+name: GeoDjibouti online checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "online/**"
+      - ".github/workflows/online-check.yml"
+  push:
+    branches: [develop/geodjibouti-ai-platform]
+    paths:
+      - "online/**"
+      - ".github/workflows/online-check.yml"
+jobs:
+  syntax-and-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: online
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install
+      - run: npm run check
