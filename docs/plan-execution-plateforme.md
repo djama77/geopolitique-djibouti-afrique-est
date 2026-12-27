@@ -29,6 +29,8 @@
 - Les résultats de recherche externe sont marqués « À vérifier » ; leur présence dans l’index n’équivaut pas à une validation éditoriale. GDELT a renvoyé une limitation temporaire (HTTP 429) lors du test réel ; le fallback RSS Google News a donc été ajouté.
 - Les titres strictement identiques sont dédoublonnés même lorsque les URL diffèrent.
 - Le tableau de veille classe les articles portant sur Djibouti avant les autres résultats et indique la nature de la source.
+- Les titres de Google News sont séparés de leur suffixe média lorsque celui-ci est disponible ; le nom de l’éditeur est affiché, mais la source reste signalée comme non qualifiée.
+- Les contenus manifestement sportifs ou culturels sont exclus du corpus géopolitique.
 
 ## Troisième tranche codée dans cette branche
 - Ajout d’une recherche de presse internationale via GDELT DOC, avec un flux Google News RSS en secours lorsque le moteur principal est temporairement limité. La recherche cible Djibouti et les pays/enjeux voisins.
