@@ -27,6 +27,7 @@ La version en ligne est préparée comme PWA installable depuis le navigateur An
 - Exclusion initiale des résultats manifestement sportifs ou culturels.
 - Lecture des métadonnées et ouverture de l’article chez l’éditeur.
 - Repérage des publications associées dans le corpus chargé, avec affichage des médias et transmission de leurs métadonnées à l’analyse IA pour comparaison.
+- Historique local des vingt dernières analyses, conservé dans le navigateur sur l’appareil utilisé (non synchronisé entre appareils).
 - Analyse IA à la demande à partir du titre et de l’extrait disponible.
 
 ## Limites
