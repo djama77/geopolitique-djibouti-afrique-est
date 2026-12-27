@@ -10,7 +10,7 @@
 - La branche `develop/geodjibouti-ai-platform` sert aux déploiements Preview ; ne pas la promouvoir en production avant validation.
 
 ## Variables d’environnement
-- `OPENAI_API_KEY` : obligatoire pour l’analyse IA (secret serveur).
+- `OPENAI_API_KEY` : obligatoire pour l’analyse IA (secret serveur). Le statut est exposé sans révéler la clé via `/api/status`.
 - `OPENAI_MODEL` : facultatif, modèle de génération à utiliser.
 - `GDELT_ALLOWED_DOMAINS` : facultatif, domaines de médias approuvés séparés par des virgules.
 
