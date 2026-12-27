@@ -52,3 +52,10 @@ Qualifier les sources S01 à S08, puis choisir le périmètre du premier prototy
 - [ ] Module 20 : scénarios et évaluation rétrospective
 - [ ] Tester les citations, la validation humaine et l'affichage mobile
 Voir [cahier des charges V3](cahier-des-charges-v3.md).
+
+## Séance 003 — Avancement documentaire
+- [x] Repérer les pages publiques S04, S05, S06 (qualification partielle).
+- [x] Proposer le modèle de données V1.
+- [x] Rédiger la maquette fonctionnelle V1.
+- [ ] Vérifier les droits et modalités techniques de toutes les sources.
+- [ ] Valider les propositions et initialiser le prototype.
