@@ -1,6 +1,6 @@
 const { scoreArticle, canonicalUrl, deduplicate } = require("./veille");
 
-const regionQuery = '(Djibouti OR Djiboutian OR "Port of Djibouti" OR Ethiopia OR Ethiopian OR Somalia OR Somali OR Somaliland OR Eritrea OR Eritrean OR "Horn of Africa" OR "Red Sea" OR "Gulf of Aden" OR "Bab el-Mandeb" OR IGAD)';
+const regionQuery = '(Djibouti OR Ethiopia OR Somalia OR Eritrea OR Somaliland OR \\"Horn of Africa\\" OR \\"Red Sea\\" OR \\"Gulf of Aden\\")';
 function parseDate(value) {
   if (!value) return "";
   const match = String(value).match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/);
@@ -30,7 +30,7 @@ module.exports = async (req, res) => {
   endpoint.searchParams.set("timespan", "7d");
   try {
     const response = await fetch(endpoint, { headers: { "User-Agent": "GeoDjiboutiAI/0.3" } });
-    if (!response.ok) return res.status(502).json({ error: "Le moteur de veille internationale est momentanément indisponible." });
+    if (!response.ok) { const detail = (await response.text()).slice(0, 180); console.error("GDELT upstream error", response.status, detail); return res.status(502).json({ error: "Le moteur de veille internationale est momentanément indisponible.", upstream_status: response.status }); }
     const data = await response.json();
     const articles = deduplicate((data.articles || []).map(mapArticle).filter(Boolean));
     articles.sort((a,b) => Number(b.priority === "Djibouti") - Number(a.priority === "Djibouti") || b.score-a.score || (Date.parse(b.date)||0)-(Date.parse(a.date)||0));
