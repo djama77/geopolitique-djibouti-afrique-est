@@ -40,3 +40,8 @@ Depuis la racine : `python prototype-v02/server.py`, puis ouvrir http://127.0.0.
 ## Point de reprise — prototype 0.3
 
 Le dossier `prototype-v03/` reprend la veille RSS, SQLite, les filtres et la comparaison de la 0.2. Il ajoute des fiches manuelles acteurs et scénarios avec références. Démarrage : `python prototype-v03/server.py`, puis http://127.0.0.1:8080. Base distincte de la 0.2 : aucune migration automatique. Tests d'exécution et validation utilisateur à effectuer. Pas encore d'IA automatique ni d'application Android installable. Prochaine tâche : tester la collecte, les fiches et la persistance, puis préparer la migration et l'interface Android.
+
+
+## Revue de validation 0.3 — 27 décembre 2026
+
+[Rapport de validation](validation-0.3.md) (depuis la racine : docs/validation-0.3.md). Revue statique effectuée ; validation définitive en attente des tests d’exécution et de la décision du porteur. Ne pas exposer le serveur de démonstration sur Internet. La version 0.3 ne constitue pas la livraison de l’IA ni de l’application Android.
