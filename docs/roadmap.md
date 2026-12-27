@@ -42,3 +42,13 @@ Avancement à mettre à jour à chaque séance. Les durées du cahier des charge
 
 ## Prochaine séance
 Qualifier les sources S01 à S08, puis choisir le périmètre du premier prototype.
+
+## Extension V3 — À planifier après validation du socle
+- [x] Spécifier les modules 17 à 20 et les garde-fous
+- [ ] Qualifier les sources et droits de réutilisation
+- [ ] Module 17 : recherche à la demande
+- [ ] Module 18 : comparaison multi-sources
+- [ ] Module 19 : acteurs et relations
+- [ ] Module 20 : scénarios et évaluation rétrospective
+- [ ] Tester les citations, la validation humaine et l'affichage mobile
+Voir [cahier des charges V3](cahier-des-charges-v3.md).
