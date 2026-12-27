@@ -25,7 +25,7 @@ function normalize(value = "") {
 function isNonGeopolitical(article) {
   const title = normalize(article.title || "");
   const words = title.split(/[^a-z0-9]+/).filter(Boolean);
-  const exclusions = ["football", "soccer", "afcon", "africa cup", "basketball", "cricket", "tennis", "rugby", "volleyball", "sports", "sport", "match", "league", "championship", "championnat", "champion", "championne", "boxe", "boxeuse", "boxeur", "boxing", "athlete", "sportswoman", "sportsman", "music", "concert", "festival", "film", "cinema", "fashion", "recette", "recipe"];
+  const exclusions = ["football", "soccer", "afcon", "africa cup", "basketball", "cricket", "tennis", "rugby", "volleyball", "sports", "sport", "match", "league", "championship", "championnat", "champion", "championne", "boxe", "boxeuse", "boxeur", "boxing", "athlete", "sportswoman", "sportsman", "music", "concert", "festival", "film", "cinema", "fashion", "travel", "tourism", "tourist", "hotel", "holiday", "vacation", "sunlit", "sky island", "recette", "recipe"];
   return exclusions.some(term => {
     const phrase = term.split(" ");
     return words.some((word, index) => phrase.every((part, offset) => words[index + offset] === part));
