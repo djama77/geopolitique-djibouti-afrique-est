@@ -32,6 +32,11 @@
 - Les titres de Google News sont séparés de leur suffixe média lorsque celui-ci est disponible ; le nom de l’éditeur est affiché, mais la source reste signalée comme non qualifiée.
 - Les contenus manifestement sportifs ou culturels sont exclus du corpus géopolitique.
 
+## Septième tranche — historique local
+- Ajout d’un historique local des vingt dernières analyses réussies, avec accès à la lecture depuis l’interface.
+- Les données sont stockées dans le navigateur de l’appareil et ne sont pas synchronisées entre appareils ; une base hébergée reste à prévoir pour un historique multi-utilisateur.
+- Le rendu de l’historique applique un nettoyage HTML côté client et valide les liens HTTPS.
+
 ## Sixième tranche — installation mobile
 - Ajout du manifeste PWA, de l’icône et d’un service worker pour mettre en cache le shell de l’application.
 - Les routes API restent en réseau uniquement afin d’éviter de présenter des données d’actualité périmées comme nouvelles.
