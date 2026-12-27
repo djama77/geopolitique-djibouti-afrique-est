@@ -1,0 +1,37 @@
+# Validation et reprise du projet GeoDjibouti AI
+
+## État consolidé
+Le dépôt regroupe le cahier des charges, la feuille de route et les prototypes 0.1 (navigateur local) et 0.2 (serveur Python et SQLite). La version 0.2 est la base de reprise ; la 0.1 reste une démonstration indépendante. Il ne s'agit pas encore d'une fusion technique complète des deux interfaces.
+
+## Périmètre de la version 0.2
+- Collecte RSS/Atom à la demande depuis feeds.json, liens et métadonnées.
+- Persistance SQLite, dédoublonnage par URL.
+- Recherche, filtres, catalogue, comparaison par identifiant d'événement et annotation manuelle.
+- Carte schématique des coordonnées déclarées des sources, non des événements.
+
+## Validation
+- [x] Présence des fichiers et documentation de démarrage vérifiées dans le dépôt.
+- [ ] Exécution du serveur et test de la collecte réelle.
+- [ ] Vérification des flux, conditions d'utilisation et erreurs réseau.
+- [ ] Vérification des doublons et de la persistance après redémarrage.
+- [ ] Vérification de l'annotation et de la comparaison.
+- [ ] Test de l'affichage sur Android.
+- [ ] Validation fonctionnelle par le porteur du projet.
+
+Aucune validation d'exécution n'est revendiquée à ce stade. Les données et résultats des flux doivent être vérifiés avant exploitation.
+
+## Démarrage
+Depuis la racine : `python prototype-v02/server.py`, puis ouvrir http://127.0.0.1:8080 sur le même ordinateur. Python 3 et Internet sont nécessaires pour la collecte. Ne pas exposer ce serveur de démonstration sur Internet.
+
+## Reprise ultérieure
+1. Exécuter les tests et consigner date, résultat, environnement et anomalies.
+2. Corriger les anomalies et valider les flux autorisés.
+3. Unifier les fonctions utiles de 0.1 et 0.2 dans une interface commune.
+4. Ajouter catalogue qualifié et fiches acteurs ; distinguer faits, opinions et hypothèses.
+5. Développer comparaison multi-sources et scénarios avec références vérifiables.
+6. Ajouter carte des événements avec coordonnées vérifiées.
+7. Préparer une PWA puis une version Android installable et testée.
+8. Étudier l'assistance IA avec validation humaine et traçabilité.
+
+## Journal de reprise
+À chaque session, consulter README.md, docs/roadmap.md et docs/journal/journal-projet.md. Enregistrer les modifications, tests réalisés, limites et prochaine tâche avant de terminer.
