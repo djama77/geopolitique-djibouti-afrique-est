@@ -212,3 +212,20 @@ Prochaine tâche : qualifier les sources et définir le modèle de données. Le 
 [Lire le cahier des charges V3](docs/cahier-des-charges-v3.md). Les modules 17 à 20 complètent les 16 modules initiaux : veille à la demande, analyse croisée, intelligence géopolitique et prospective. Ils sont spécifiés, non développés. Les sources et scénarios doivent être vérifiés par un analyste.
 
 [Feuille de route](docs/roadmap.md) · [Journal](docs/journal/journal-projet.md)
+
+### 18.1 Contenu de la V3
+
+| Module | Fonction | État |
+|---|---|---|
+| 17 | Veille d’actualité à la demande : recherche par pays, thème et période | Spécifié |
+| 18 | Analyse croisée : comparaison des sources, divergences et preuves | Spécifié |
+| 19 | Analyse géopolitique : acteurs, relations et cartographie | Spécifié |
+| 20 | Prospective : scénarios, hypothèses et indicateurs | Spécifié |
+
+La V3 conserve les 16 modules initiaux et ajoute les modules 17 à 20. Elle prévoit une interface web responsive et une PWA Android en premier, puis une application Android dédiée. La recherche en direct dépend de fournisseurs autorisés et configurés.
+
+**Garde-fous :** sources datées et traçables, respect des licences, distinction faits/hypothèses, incertitudes explicites et validation humaine avant diffusion.
+
+**Prochaine étape avant développement :** qualifier les sources, valider le modèle de données et le périmètre du prototype, puis réaliser une première maquette du tableau de bord. Aucun des nouveaux modules n’est considéré comme développé.
+
+Détail complet : [Cahier des charges V3](docs/cahier-des-charges-v3.md).
