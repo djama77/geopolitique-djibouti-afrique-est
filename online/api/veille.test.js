@@ -87,3 +87,12 @@ test("déduplique aussi les titres strictement identiques provenant de plusieurs
   const items = [{ lien: "https://a.example/news", titre: "Djibouti regional diplomacy" }, { lien: "https://b.example/news", titre: "Djibouti regional diplomacy" }];
   assert.equal(veille.deduplicate(items).length, 1);
 });
+
+test("écarte les articles GDELT en langue non retenue", () => {
+  const item = recherche.mapArticle({ title: "Somalia political update", url: "https://example.org/a", language: "German" });
+  assert.equal(item, null);
+});
+test("conserve les articles GDELT en somali", () => {
+  const item = recherche.mapArticle({ title: "Somalia political update", url: "https://example.org/a", language: "Somali" });
+  assert.equal(item.langue, "Somali");
+});
