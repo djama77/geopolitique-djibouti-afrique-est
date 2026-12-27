@@ -1,0 +1,44 @@
+# Feuille de route — GeoDjibouti AI
+
+Avancement à mettre à jour à chaque séance. Les durées du cahier des charges sont indicatives, sans obligation de calendrier continu.
+
+## Phase 1 — Cadrage
+- [x] Dépôt et cahier des charges
+- [x] Proposition de prototype minimal
+- [x] Inventaire initial de huit sources
+- [x] Registre et documentation prévisionnelle
+- [ ] Valider le périmètre et les pays prioritaires
+- [ ] Qualifier les sources et leurs modalités d’accès
+- [ ] Ajouter des médias et sources de recherche
+- [ ] Préparer la maquette du tableau de bord
+
+## Phase 2 — Socle technique
+- [ ] Valider l’architecture
+- [ ] Définir le modèle de données
+- [ ] Initialiser API et interface
+- [ ] Documenter l’installation et tester
+
+## Phase 3 — Collecte et recherche
+- [ ] Import manuel
+- [ ] Collecte RSS autorisée
+- [ ] Dédoublonnage et catalogue
+- [ ] Recherche et filtres
+
+## Phase 4 — Cartographie et analyse
+- [ ] Tableau de bord
+- [ ] Carte et fiches événements
+- [ ] Fiches pays et dossiers
+
+## Phase 5 — IA et rapports
+- [ ] Assistant avec citations
+- [ ] Rapports et exports
+- [ ] Validation humaine et tests
+
+## Phase 6 — Mobile et validation
+- [ ] PWA Android
+- [ ] Tests sur téléphone
+- [ ] Documentation utilisateur
+- [ ] Bilan et décision sur application dédiée
+
+## Prochaine séance
+Qualifier les sources S01 à S08, puis choisir le périmètre du premier prototype.
