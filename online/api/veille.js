@@ -22,6 +22,11 @@ const topics = [
 function normalize(value = "") {
   return String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
+function isNonGeopolitical(article) {
+  const title = normalize(article.title || "");
+  const exclusions = ["football", "soccer", "afcon", "africa cup", "basketball", "cricket", "tennis", "rugby", "volleyball", "sports", "sport", "match", "league", "championship", "championnat", "boxe", "boxing", "music", "concert", "film", "cinema", "fashion", "recette", "recipe"];
+  return exclusions.some(term => new RegExp("\\b" + term.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\function scoreArticle(article) {") + "\\b", "i").test(title));
+}
 function scoreArticle(article) {
   const text = normalize([article.title, article.description].filter(Boolean).join(" "));
   const matched = topics.filter(topic => topic.terms.some(term => text.includes(normalize(term))));
@@ -42,7 +47,7 @@ function normalizeItem(item, source) {
   const lien = canonicalUrl(item.link || item.guid);
   if (!lien) return null;
   const titre = String(item.title || "").trim();
-  if (!titre) return null;
+  if (!titre || isNonGeopolitical({ title: titre })) return null;
   const description = String(item.contentSnippet || item.summary || item.content || item.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 900);
   const date = item.isoDate || item.pubDate || item.updated || item["dc:date"] || "";
   const relevance = scoreArticle({ title: titre, description });
@@ -80,6 +85,7 @@ async function handler(req, res) {
 }
 module.exports = handler;
 module.exports.normalize = normalize;
+module.exports.isNonGeopolitical = isNonGeopolitical;
 module.exports.scoreArticle = scoreArticle;
 module.exports.canonicalUrl = canonicalUrl;
 module.exports.normalizeItem = normalizeItem;
