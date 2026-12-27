@@ -15,7 +15,7 @@ const topics = [
   { name: "Corne de l’Afrique", weight: 5, core: true, terms: ["horn of africa", "corne de l'afrique", "corne de l’afrique"] },
   { name: "Mer Rouge et golfe d’Aden", weight: 5, core: true, terms: ["red sea", "mer rouge", "gulf of aden", "golfe d'aden", "golfe d’aden", "bab el-mandeb", "bab-el-mandeb"] },
   { name: "Afrique de l’Est", weight: 3, core: true, terms: ["east africa", "afrique de l'est", "afrique de l’est"] },
-  { name: "IGAD", weight: 4, core: true, terms: ["igad"] },
+  { name: "IGAD", weight: 4, core: false, terms: ["igad"] },
   { name: "Kenya et Soudan", weight: 2, core: false, terms: ["kenya", "nairobi", "sudan", "soudan", "khartoum"] }
 ];
 
