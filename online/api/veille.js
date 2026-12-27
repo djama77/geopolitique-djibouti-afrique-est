@@ -1,15 +1,81 @@
-const Parser = require('rss-parser');
-const parser = new Parser({timeout: 8000});
+const Parser = require("rss-parser");
+const parser = new Parser({ timeout: 8000, headers: { "User-Agent": "GeoDjiboutiAI/0.3 (+regional news monitoring)" } });
+
 const feeds = [
- {nom:'BBC Afrique',url:'https://feeds.bbci.co.uk/afrique/rss.xml'},
- {nom:'ONU Info Afrique',url:'https://news.un.org/feed/subscribe/fr/news/region/africa/feed/rss.xml'}
+  { nom: "BBC Afrique", url: "https://feeds.bbci.co.uk/afrique/rss.xml", type: "international" },
+  { nom: "ONU Info Afrique", url: "https://news.un.org/feed/subscribe/fr/news/region/africa/feed/rss.xml", type: "institutionnel" }
 ];
-module.exports = async (req,res) => {
- if(req.method!=='GET') return res.status(405).json({error:'Méthode non autorisée'});
- const results=await Promise.all(feeds.map(async f=>{
-  try {const feed=await parser.parseURL(f.url);return {source:f.nom,articles:(feed.items||[]).slice(0,35).filter(x=>x.link && /^https?:\/\//i.test(x.link)).map(x=>({titre:x.title||'',lien:x.link,date:x.isoDate||x.pubDate||''}))};}
-  catch(e){return {source:f.nom,erreur:'Flux indisponible',articles:[]};}
- }));
- res.setHeader('Cache-Control','s-maxage=300, stale-while-revalidate=600');
- return res.status(200).json({collecte:new Date().toISOString(),results});
-};
+
+// Mots-clés de périmètre : l'Afrique en général ne suffit pas à rendre un article pertinent.
+const topics = [
+  { name: "Djibouti", weight: 12, terms: ["djibouti", "djiboutien", "djiboutienne", "port de djibouti"] },
+  { name: "Éthiopie", weight: 7, terms: ["ethiopia", "ethiopian", "ethiopie", "éthiopien", "addis abeba", "addis-abeba", "abiy ahmed"] },
+  { name: "Somalie", weight: 7, terms: ["somalia", "somali", "somalie", "somaliland", "mogadiscio", "mogadishu", "puntland"] },
+  { name: "Érythrée", weight: 7, terms: ["eritrea", "erythree", "érythrée", "asmara"] },
+  { name: "Corne de l’Afrique", weight: 5, terms: ["horn of africa", "corne de l'afrique", "corne de l’afrique"] },
+  { name: "Mer Rouge et golfe d’Aden", weight: 5, terms: ["red sea", "mer rouge", "gulf of aden", "golfe d'aden", "golfe d’aden", "bab el-mandeb", "bab-el-mandeb"] },
+  { name: "Afrique de l’Est", weight: 3, terms: ["east africa", "afrique de l'est", "afrique de l’est", "igad"] },
+  { name: "Kenya et Soudan", weight: 2, terms: ["kenya", "nairobi", "sudan", "soudan", "khartoum"] }
+];
+
+function normalize(value = "") {
+  return String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+function scoreArticle(article) {
+  const text = normalize([article.title, article.description].filter(Boolean).join(" "));
+  const matched = topics.filter(topic => topic.terms.some(term => text.includes(normalize(term))));
+  return { score: matched.reduce((sum, topic) => sum + topic.weight, 0), topics: matched.map(topic => topic.name), djibouti: matched.some(topic => topic.name === "Djibouti") };
+}
+function canonicalUrl(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+    url.hash = "";
+    ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid", "gclid"].forEach(key => url.searchParams.delete(key));
+    return url.toString();
+  } catch { return null; }
+}
+function normalizeItem(item, source) {
+  const lien = canonicalUrl(item.link || item.guid);
+  if (!lien) return null;
+  const titre = String(item.title || "").trim();
+  if (!titre) return null;
+  const description = String(item.contentSnippet || item.summary || item.content || item.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 900);
+  const date = item.isoDate || item.pubDate || item.updated || item["dc:date"] || "";
+  const relevance = scoreArticle({ title: titre, description });
+  if (!relevance.score) return null;
+  return { titre, lien, date, description, source, topics: relevance.topics, score: relevance.score, priority: relevance.djibouti ? "Djibouti" : "Régional" };
+}
+function deduplicate(items) {
+  const seen = new Set();
+  return items.filter(item => {
+    const key = item.lien || normalize(item.titre);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+async function collectFeed(feed) {
+  try {
+    const parsed = await parser.parseURL(feed.url);
+    const articles = (parsed.items || []).slice(0, 60).map(item => normalizeItem(item, feed.nom)).filter(Boolean);
+    return { source: feed.nom, type: feed.type, total_lus: (parsed.items || []).length, articles };
+  } catch {
+    return { source: feed.nom, type: feed.type, erreur: "Flux indisponible", articles: [] };
+  }
+}
+async function handler(req, res) {
+  if (req.method !== "GET") return res.status(405).json({ error: "Méthode non autorisée" });
+  const results = await Promise.all(feeds.map(collectFeed));
+  const all = deduplicate(results.flatMap(result => result.articles));
+  all.sort((a, b) => Number(b.priority === "Djibouti") - Number(a.priority === "Djibouti") || b.score - a.score || (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
+  const grouped = results.map(result => ({ ...result, articles: all.filter(article => article.source === result.source) }));
+  res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
+  return res.status(200).json({ collecte: new Date().toISOString(), total: all.length, perimetre: "Djibouti prioritaire ; Corne de l’Afrique, mer Rouge et Afrique de l’Est en complément", results: grouped });
+}
+module.exports = handler;
+module.exports.normalize = normalize;
+module.exports.scoreArticle = scoreArticle;
+module.exports.canonicalUrl = canonicalUrl;
+module.exports.normalizeItem = normalizeItem;
+module.exports.deduplicate = deduplicate;
