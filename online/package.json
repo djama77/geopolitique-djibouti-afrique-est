@@ -1,9 +1,9 @@
 {
   "name": "geodjibouti-online",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "scripts": {
-    "check": "node --check api/veille.js && node --check api/analyse.js && node --test api/veille.test.js"
+    "check": "node --check api/veille.js && node --check api/analyse.js && node --check api/recherche.js && node --test api/veille.test.js"
   },
   "dependencies": {
     "rss-parser": "^3.13.0"
