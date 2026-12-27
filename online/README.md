@@ -16,6 +16,9 @@
 
 Ne jamais placer de secret dans le code navigateur, dans ce dépôt ou dans les paramètres publics.
 
+## Installation sur Android
+La version en ligne est préparée comme PWA installable depuis le navigateur Android (menu du navigateur → Installer l’application / Ajouter à l’écran d’accueil). Il s’agit d’une application web installable, pas encore d’un APK natif. Le service worker met en cache le shell de l’application ; les API de veille et d’analyse nécessitent une connexion.
+
 ## Fonctionnalités actuelles
 - Veille RSS BBC Afrique et ONU Info Afrique.
 - Filtrage lexical de la région, score thématique et priorité Djibouti.
