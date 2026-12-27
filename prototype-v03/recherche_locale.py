@@ -1,5 +1,6 @@
 """Recherche locale V3 sur les articles collectés par le prototype 0.3."""
 from datetime import date
+from email.utils import parsedate_to_datetime
 
 def search_articles(connection, query="", pays="", theme="", source="", debut="", fin=""):
     """Retourne les résultats et les dates non interprétables, sans appel réseau."""
@@ -7,7 +8,10 @@ def search_articles(connection, query="", pays="", theme="", source="", debut=""
         try:
             return date.fromisoformat(value[:10])
         except (ValueError, TypeError):
-            return None
+            try:
+                return parsedate_to_datetime(value).date()
+            except (ValueError, TypeError, OverflowError, AttributeError):
+                return None
     start = parse(debut) if debut else None
     end = parse(fin) if fin else None
     if (debut and not start) or (fin and not end) or (start and end and start > end):
