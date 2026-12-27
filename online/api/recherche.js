@@ -10,9 +10,11 @@ function mapArticle(item) {
   const lien = canonicalUrl(item.url);
   const titre = String(item.title || "").trim();
   if (!lien || !titre) return null;
+  const language = String(item.language || "");
+  if (language && !["English", "French", "Somali", "Arabic"].includes(language)) return null;
   const relevance = scoreArticle({ title: titre, description: "" });
   if (!relevance.score) return null;
-  return { titre, lien, date: parseDate(item.seendate), description: "", source: item.domain || "Presse internationale (GDELT)", topics: relevance.topics, score: relevance.score, priority: relevance.djibouti ? "Djibouti" : "Régional", langue: item.language || "" };
+  return { titre, lien, date: parseDate(item.seendate), description: "", source: item.domain || "Presse internationale (GDELT)", topics: relevance.topics, score: relevance.score, priority: relevance.djibouti ? "Djibouti" : "Régional", langue: language, source_status: "À vérifier" };
 }
 module.exports = async (req, res) => {
   if (req.method !== "GET") return res.status(405).json({ error: "Méthode non autorisée" });
