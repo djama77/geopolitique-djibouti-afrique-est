@@ -254,3 +254,8 @@ Interface responsive avec veille locale, filtres, ajout manuel et comparaison de
 ## Consolidation et point de reprise
 
 La base de reprise est le prototype 0.2 ; le prototype 0.1 est conservé séparément. Voir [Validation et reprise](docs/validation-et-reprise.md) depuis la racine (dans docs, voir validation-et-reprise.md). La fusion fonctionnelle complète et les tests d’exécution restent à réaliser. Prochaine étape : tester la collecte, la persistance et la comparaison, puis unifier les interfaces. Consigner les résultats avant de poursuivre.
+
+
+## Point de reprise — prototype 0.3
+
+Le dossier `prototype-v03/` reprend la veille RSS, SQLite, les filtres et la comparaison de la 0.2. Il ajoute des fiches manuelles acteurs et scénarios avec références. Démarrage : `python prototype-v03/server.py`, puis http://127.0.0.1:8080. Base distincte de la 0.2 : aucune migration automatique. Tests d'exécution et validation utilisateur à effectuer. Pas encore d'IA automatique ni d'application Android installable. Prochaine tâche : tester la collecte, les fiches et la persistance, puis préparer la migration et l'interface Android.
