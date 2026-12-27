@@ -1,6 +1,6 @@
 const { scoreArticle, canonicalUrl, deduplicate } = require("./veille");
 
-const regionQuery = '(Djibouti OR Ethiopia OR Somalia OR Eritrea OR Somaliland OR \\"Horn of Africa\\" OR \\"Red Sea\\" OR \\"Gulf of Aden\\")';
+const regionQuery = '(Djibouti OR Ethiopia OR Somalia OR Eritrea OR Somaliland OR "Horn of Africa" OR "Red Sea" OR "Gulf of Aden")';
 function parseDate(value) {
   if (!value) return "";
   const match = String(value).match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/);
