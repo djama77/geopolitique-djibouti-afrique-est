@@ -19,8 +19,9 @@ function mapArticle(item) {
   return { titre, lien, date: parseDate(item.seendate), description: "", source: item.domain || "Presse internationale (GDELT)", topics: relevance.topics, score: relevance.score, priority: relevance.djibouti ? "Djibouti" : "Régional", langue: language, source_status: "À vérifier" };
 }
 async function googleNewsFallback(q) {
-  const searchTerms = ["Djibouti", "Ethiopia", "Somalia", "Eritrea", '"Horn of Africa"', '"Red Sea"', '"Gulf of Aden"'];
-  const feeds = await Promise.all(searchTerms.map(async term => {
+  const searchTerms = ["Djibouti", "Ethiopia", "Somalia", '"Horn of Africa"'];
+  const collected = [];
+  for (const term of searchTerms) {
     const url = new URL("https://news.google.com/rss/search");
     url.searchParams.set("q", `${term} ${q || ""} when:7d`.trim());
     url.searchParams.set("hl", "en-US");
@@ -28,17 +29,16 @@ async function googleNewsFallback(q) {
     url.searchParams.set("ceid", "US:en");
     try {
       const feed = await parser.parseURL(url.toString());
-      return (feed.items || []).map(item => {
+      for (const item of feed.items || []) {
         const source = item.source && item.source.title ? item.source.title : "Google News — éditeur à vérifier";
         const mapped = normalizeItem(item, source);
-        return mapped ? { ...mapped, source_status: "À vérifier" } : null;
-      }).filter(Boolean);
+        if (mapped) collected.push({ ...mapped, source_status: "À vérifier" });
+      }
     } catch (error) {
       console.error("Google News RSS query failed", term, error && error.message);
-      return [];
     }
-  }));
-  const articles = deduplicate(feeds.flat());
+  }
+  const articles = deduplicate(collected);
   articles.sort((a,b) => Number(b.priority === "Djibouti") - Number(a.priority === "Djibouti") || b.score-a.score || (Date.parse(b.date)||0)-(Date.parse(a.date)||0));
   return articles.slice(0, 60);
 }
