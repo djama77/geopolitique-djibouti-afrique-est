@@ -1,4 +1,6 @@
-const { scoreArticle, canonicalUrl, deduplicate } = require("./veille");
+const Parser = require("rss-parser");
+const { scoreArticle, canonicalUrl, deduplicate, normalizeItem } = require("./veille");
+const parser = new Parser({ timeout: 8000, headers: { "User-Agent": "GeoDjiboutiAI/0.4" } });
 
 const regionQuery = '(Djibouti OR Ethiopia OR Somalia OR Eritrea OR Somaliland OR "Horn of Africa" OR "Red Sea" OR "Gulf of Aden")';
 function parseDate(value) {
@@ -16,6 +18,22 @@ function mapArticle(item) {
   if (!relevance.score) return null;
   return { titre, lien, date: parseDate(item.seendate), description: "", source: item.domain || "Presse internationale (GDELT)", topics: relevance.topics, score: relevance.score, priority: relevance.djibouti ? "Djibouti" : "Régional", langue: language, source_status: "À vérifier" };
 }
+async function googleNewsFallback(q) {
+  const search = `(${regionQuery}) ${q ? `"${q}"` : ""} when:7d`.trim();
+  const url = new URL("https://news.google.com/rss/search");
+  url.searchParams.set("q", search);
+  url.searchParams.set("hl", "en-US");
+  url.searchParams.set("gl", "US");
+  url.searchParams.set("ceid", "US:en");
+  const feed = await parser.parseURL(url.toString());
+  const articles = deduplicate((feed.items || []).map(item => {
+    const source = item.source && item.source.title ? item.source.title : "Google News — éditeur à vérifier";
+    const mapped = normalizeItem(item, source);
+    return mapped ? { ...mapped, source_status: "À vérifier" } : null;
+  }).filter(Boolean));
+  articles.sort((a,b) => Number(b.priority === "Djibouti") - Number(a.priority === "Djibouti") || b.score-a.score || (Date.parse(b.date)||0)-(Date.parse(a.date)||0));
+  return articles;
+}
 module.exports = async (req, res) => {
   if (req.method !== "GET") return res.status(405).json({ error: "Méthode non autorisée" });
   const q = typeof req.query?.q === "string" ? req.query.q.trim().slice(0, 80) : "";
@@ -29,16 +47,28 @@ module.exports = async (req, res) => {
   endpoint.searchParams.set("sort", "HybridRel");
   endpoint.searchParams.set("timespan", "7d");
   try {
-    const response = await fetch(endpoint, { headers: { "User-Agent": "GeoDjiboutiAI/0.3" } });
-    if (!response.ok) { const detail = (await response.text()).slice(0, 180); console.error("GDELT upstream error", response.status, detail); if (response.status === 429) { res.setHeader("Retry-After", "60"); res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=300"); return res.status(503).json({ error: "Le moteur de presse applique une limite temporaire. La veille RSS reste disponible ; réessayez dans une minute.", code: "UPSTREAM_RATE_LIMITED", retry_after_seconds: 60 }); } return res.status(502).json({ error: "Le moteur de veille internationale est momentanément indisponible.", upstream_status: response.status }); }
-    const data = await response.json();
-    const articles = deduplicate((data.articles || []).map(mapArticle).filter(Boolean));
-    articles.sort((a,b) => Number(b.priority === "Djibouti") - Number(a.priority === "Djibouti") || b.score-a.score || (Date.parse(b.date)||0)-(Date.parse(a.date)||0));
+    const response = await fetch(endpoint, { headers: { "User-Agent": "GeoDjiboutiAI/0.4" } });
+    if (response.ok) {
+      const data = await response.json();
+      const articles = deduplicate((data.articles || []).map(mapArticle).filter(Boolean));
+      articles.sort((a,b) => Number(b.priority === "Djibouti") - Number(a.priority === "Djibouti") || b.score-a.score || (Date.parse(b.date)||0)-(Date.parse(a.date)||0));
+      res.setHeader("Cache-Control", "s-maxage=600, stale-while-revalidate=1800");
+      return res.status(200).json({ collecte: new Date().toISOString(), moteur: "GDELT DOC", periode: "7 derniers jours", total: articles.length, articles });
+    }
+    console.error("GDELT upstream error", response.status);
+  } catch (error) {
+    console.error("GDELT request failed", error && error.message);
+  }
+  try {
+    const articles = await googleNewsFallback(q);
     res.setHeader("Cache-Control", "s-maxage=600, stale-while-revalidate=1800");
-    return res.status(200).json({ collecte: new Date().toISOString(), moteur: "GDELT DOC", periode: "7 derniers jours", total: articles.length, articles });
-  } catch {
-    return res.status(502).json({ error: "Impossible de joindre le moteur de veille internationale." });
+    return res.status(200).json({ collecte: new Date().toISOString(), moteur: "Google News RSS (secours)", periode: "7 derniers jours", total: articles.length, articles, note: "Index de presse secondaire ; chaque publication et son indépendance doivent être vérifiées." });
+  } catch (error) {
+    console.error("Google News fallback failed", error && error.message);
+    res.setHeader("Retry-After", "60");
+    return res.status(503).json({ error: "La recherche internationale est temporairement indisponible. La veille RSS reste accessible ; réessayez plus tard." });
   }
 };
 module.exports.parseDate = parseDate;
 module.exports.mapArticle = mapArticle;
+module.exports.googleNewsFallback = googleNewsFallback;
