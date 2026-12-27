@@ -264,3 +264,61 @@ Le dossier `prototype-v03/` reprend la veille RSS, SQLite, les filtres et la com
 ## Revue de validation 0.3 — 27 décembre 2026
 
 [Rapport de validation](docs/validation-0.3.md). Revue statique effectuée ; validation définitive en attente des tests d’exécution et de la décision du porteur. Ne pas exposer le serveur de démonstration sur Internet. La version 0.3 ne constitue pas la livraison de l’IA ni de l’application Android.
+
+## 21. Mini cahier des charges — améliorations V3 (27 décembre 2026)
+
+**Statut :** feuille de route proposée, à reprendre progressivement. Cette section complète les modules 1 à 20 et ne constitue pas une livraison. Base : prototype 0.3, à tester en exécution.
+
+### Objectif
+Rendre GeoDjibouti AI opérationnel pour la collecte, la recherche, le croisement des sources et la production d’analyses géopolitiques sourcées sur Djibouti et l’Afrique de l’Est. L’application reste utilisable sans IA ; validation humaine avant diffusion.
+
+### Améliorations prioritaires
+
+| Module | Résultat attendu | Priorité |
+|---|---|---|
+| Collecte | Consolider RSS, dates de dernière collecte et erreurs visibles | P1 |
+| Recherche | Recherche à la demande par sujet, pays, acteur, période, langue et source | P1 |
+| Articles | Fiches, classement, dédoublonnage, archivage, liens originaux | P1 |
+| Sources | Répertoire, provenance, langue et qualification documentée | P1 |
+| Analyse croisée | Comparer les sources, divergences et dépêches reprises ; ne pas compter une reprise comme confirmation indépendante | P2 |
+| Acteurs et relations | Fiches modifiables des États, institutions, personnalités et organisations ; relations documentées | P2 |
+| Cartographie | Événements géolocalisés, incertitude, filtres et accès aux sources | P2 |
+| Tableau de bord | Événements, acteurs et tendances filtrables | P2 |
+| Prospective | Scénarios conditionnels, hypothèses, déclencheurs, conséquences et indicateurs | P3 |
+| Assistant IA | Questions sur le corpus, citations et signalement des lacunes | P3 |
+| Rapports | Notes de veille et synthèses exportables | P3 |
+
+P1 : indispensable ; P2 : consolidation analytique ; P3 : évolution avancée.
+
+### Exigences fonctionnelles
+
+- Collecter depuis les sources configurées et autorisées ; rechercher ponctuellement sans attendre la collecte générale. Distinguer données récentes, anciennes et de démonstration.
+- Pour chaque événement : titre, date, lieu, acteurs, résumé factuel et sources. Distinguer faits rapportés, déclarations, contradictions, informations non confirmées et interprétations.
+- Pour chaque acteur : nom, type, pays ou territoire, intérêts documentés, relations, événements et références ; correction et validation manuelles.
+- L’assistant cite les documents utilisés et indique les lacunes ; sans source suffisante, le préciser. Exemple : comparer les positions de deux acteurs ou préparer une note sur les ports de la Corne de l’Afrique.
+- Les scénarios restent distincts des faits et exposent hypothèses, facteurs déclencheurs, conséquences possibles et indicateurs à surveiller.
+
+### Architecture envisagée
+
+Conserver d’abord Python/SQLite et consolider le prototype avant migration. Modéliser sources, articles, événements, acteurs, relations et scénarios. Évolution possible vers FastAPI, interface responsive, Leaflet et coordonnées documentées. Vercel pour les composants compatibles ; prévoir un hébergement persistant pour base et collecte si nécessaire. PWA Android puis application dédiée selon validation et budget.
+
+### Lots et critères de réception
+
+| Lot | Livrable | Validation |
+|---|---|---|
+| 1 | Consolidation 0.3 | Démarrage et parcours existants vérifiés |
+| 2 | Recherche et collecte | Résultats filtrables, datés, sourcés |
+| 3 | Événements et acteurs | Fiches liées aux articles et modifiables |
+| 4 | Analyse multisource | Comparaison traçable |
+| 5 | Carte et tableau de bord | Filtres et accès aux événements |
+| 6 | Assistant IA | Réponses fondées sur le corpus avec citations |
+| 7 | Prospective et rapports | Scénarios distincts des faits, export de notes |
+| 8 | Déploiement et documentation | Application utilisable et lancement documenté |
+
+### Règles de réalisation
+
+- Préserver les fonctionnalités et données existantes ; vérifier la séparation des bases 0.2 et 0.3 avant migration.
+- Travailler sur une branche dédiée, documenter chaque lot, vérifier les parcours fonctionnels et proposer une pull request.
+- Ne pas modifier directement main ni fusionner sans validation du porteur.
+- Première action : consolider la recherche locale et la collecte 0.3, puis les fiches événements et acteurs.
+- Aucun lot de cette feuille de route n’est déclaré terminé sans vérification.
