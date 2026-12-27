@@ -26,3 +26,7 @@ Version 0.1 — 27 décembre 2026. Statut : inventaire à qualifier.
 - Limites et observations :
 
 Ne pas activer de collecte automatique avant vérification des conditions d’accès. Les déclarations institutionnelles doivent être distinguées des faits corroborés. Ajouter progressivement des médias et travaux de recherche indépendants.
+
+## Sources candidates V3 — à qualifier
+
+Le Monde Afrique, RFI Afrique, Jeune Afrique, Horn Review, Garowe Online, Al Jazeera, AFP, Reuters, ACLED et GDELT. Vérifier pour chacune : URL officielle, accès, licence, coût, fréquence, couverture et droits de réutilisation. Ne pas présumer l'accès à une API ou un flux. Les articles proposés dans la demande restent des pistes à vérifier. Voir [V3](../cahier-des-charges-v3.md).
