@@ -121,3 +121,14 @@ test("écarte un contenu touristique sans portée géopolitique", () => {
   const item = veille.normalizeItem({ title: "Above the Clouds: Asmara, Eritrea Sunlit Sky Island", link: "https://example.org/travel" }, "Test");
   assert.equal(item, null);
 });
+
+const statusApi = require("./status");
+test("l’API de statut expose uniquement un booléen de configuration IA", async () => {
+  const previous = process.env.OPENAI_API_KEY;
+  delete process.env.OPENAI_API_KEY;
+  const response = await invoke(statusApi, { method: "GET" });
+  if (previous !== undefined) process.env.OPENAI_API_KEY = previous;
+  assert.equal(response.code, 200);
+  assert.equal(response.payload.aiConfigured, false);
+  assert.equal(response.payload.rssEnabled, true);
+});
