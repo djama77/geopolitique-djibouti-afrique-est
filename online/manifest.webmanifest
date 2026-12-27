@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "GeoDjibouti AI — Observatoire géopolitique",
+  "short_name": "GeoDjibouti AI",
+  "description": "Veille et analyse géopolitique centrées sur Djibouti et la Corne de l’Afrique.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f6f8",
+  "theme_color": "#10283f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
