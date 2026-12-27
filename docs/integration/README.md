@@ -32,8 +32,8 @@ Djibouti, Éthiopie, Somalie, Érythrée, Kenya, Soudan et espaces maritimes de 
 
 | Lot | Contenu | État |
 |---|---|---|
-| 0 | Vérification du dépôt, branche dédiée, contrat de données et règles d'intégration | En cours |
-| 1 | Adaptateur du Scraping Engine : RSS/HTML autorisé, langues, provenance | À faire |
+| 0 | Vérification du dépôt, branche dédiée, contrat de données et règles d'intégration | Terminé |
+| 1 | Adaptateur du Scraping Engine : RSS/HTML autorisé, langues, provenance | En cours — normalisation raccordée au flux RSS existant |
 | 2 | Adaptateur OSINT Monitor : pipeline et processeurs réutilisables | À faire |
 | 3 | Normalisation, dédoublonnage intersources et catalogue des sources | À faire |
 | 4 | Persistance et migrations, après validation du backend existant | À faire |
@@ -53,3 +53,11 @@ Djibouti, Éthiopie, Somalie, Érythrée, Kenya, Soudan et espaces maritimes de 
 ## État des vérifications
 
 Le README de la branche principale décrit une architecture cible React/Next.js, FastAPI, PostgreSQL/pgvector et PWA, mais le dépôt doit encore être inventorié fichier par fichier avant de choisir les points d'insertion. Les archives sources ont fait l'objet d'un examen statique préalable ; leurs tests d'exécution n'ont pas encore été lancés dans l'environnement du dépôt hôte.
+
+## Réserve de licence et sélection des composants
+
+Les deux archives fournies ne contiennent pas de fichier de licence identifiable. Aucun fichier de code n'est donc recopié dans GeoDjibouti AI. Les nouveaux modules sont réécrits indépendamment à partir du contrat fonctionnel documenté. Avant toute réutilisation directe de code, il faudra obtenir et vérifier la licence ou une autorisation explicite des auteurs.
+
+La liste de sources du Scraping Engine contient des médias de plusieurs pays et régions qui ne relèvent pas tous du périmètre prioritaire de GeoDjibouti AI. Elle ne sera pas importée automatiquement : chaque source devra être qualifiée (pertinence régionale, langue, URL RSS réelle, disponibilité, conditions d'accès et réutilisation).
+
+OSINT Monitor est développé autour d'une pile Python et de services additionnels, tandis que la version en ligne de GeoDjibouti est actuellement une application Node.js/Vercel. Les processeurs seront donc portés ou exposés derrière une frontière de service séparée uniquement après validation du besoin, de la sécurité et du coût opérationnel.
