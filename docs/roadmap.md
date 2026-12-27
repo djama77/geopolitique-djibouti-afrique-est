@@ -59,3 +59,9 @@ Voir [cahier des charges V3](cahier-des-charges-v3.md).
 - [x] Rédiger la maquette fonctionnelle V1.
 - [ ] Vérifier les droits et modalités techniques de toutes les sources.
 - [ ] Valider les propositions et initialiser le prototype.
+
+## Séance 004 — Prototype local 0.1
+- [x] Créer l’interface responsive et les filtres.
+- [x] Ajouter le catalogue, l’import manuel et la comparaison locale.
+- [ ] Effectuer les tests manuels sur ordinateur et Android.
+- [ ] Ajouter une collecte Internet autorisée, puis la cartographie et l’IA.
