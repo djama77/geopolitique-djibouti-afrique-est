@@ -206,3 +206,9 @@ Documents créés :
 - [Feuille de route](docs/roadmap.md)
 
 Prochaine tâche : qualifier les sources et définir le modèle de données. Le périmètre et les choix techniques restent à valider. Chaque séance se termine par une mise à jour du journal et de la feuille de route.
+
+## 18. Extension V3 — Intelligence géopolitique
+
+[Lire le cahier des charges V3](docs/cahier-des-charges-v3.md). Les modules 17 à 20 complètent les 16 modules initiaux : veille à la demande, analyse croisée, intelligence géopolitique et prospective. Ils sont spécifiés, non développés. Les sources et scénarios doivent être vérifiés par un analyste.
+
+[Feuille de route](docs/roadmap.md) · [Journal](docs/journal/journal-projet.md)
