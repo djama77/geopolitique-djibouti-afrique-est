@@ -32,6 +32,12 @@
 - Les titres de Google News sont séparés de leur suffixe média lorsque celui-ci est disponible ; le nom de l’éditeur est affiché, mais la source reste signalée comme non qualifiée.
 - Les contenus manifestement sportifs ou culturels sont exclus du corpus géopolitique.
 
+## Sixième tranche — installation mobile
+- Ajout du manifeste PWA, de l’icône et d’un service worker pour mettre en cache le shell de l’application.
+- Les routes API restent en réseau uniquement afin d’éviter de présenter des données d’actualité périmées comme nouvelles.
+- Le site peut être installé depuis un navigateur Android ; ce livrable est une PWA et non un APK natif.
+- La CI vérifie la syntaxe du service worker et la validité JSON du manifeste.
+
 ## Cinquième tranche — comparaison documentaire
 - Lorsqu’un article est sélectionné, l’interface repère jusqu’à cinq publications associées dans les résultats déjà chargés, en privilégiant des médias différents.
 - Ces références sont affichées avec leur éditeur, date et statut de qualification ; elles sont transmises à l’API d’analyse (maximum six) pour contextualiser la synthèse.
