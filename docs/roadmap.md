@@ -73,3 +73,8 @@ Voir [cahier des charges V3](cahier-des-charges-v3.md).
 - Démarrage : `python prototype-v02/server.py`, puis ouvrir http://127.0.0.1:8080.
 - À valider : disponibilité des flux, collecte réelle, persistance, affichage mobile et tests de comparaison.
 - Restent à réaliser : qualification des sources, acteurs, analyse IA, géolocalisation des événements, planification, PWA et version Android. Prototype non destiné à une exposition publique.
+
+
+## Consolidation et point de reprise
+
+La base de reprise est le prototype 0.2 ; le prototype 0.1 est conservé séparément. Voir [Validation et reprise](docs/validation-et-reprise.md) depuis la racine (dans docs, voir validation-et-reprise.md). La fusion fonctionnelle complète et les tests d’exécution restent à réaliser. Prochaine étape : tester la collecte, la persistance et la comparaison, puis unifier les interfaces. Consigner les résultats avant de poursuivre.
