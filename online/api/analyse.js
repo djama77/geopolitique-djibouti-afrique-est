@@ -25,7 +25,13 @@ Extrait fourni par le flux : ${String(article.description || "").slice(0, 1800)}
     if (!response.ok) return res.status(502).json({ error: "Le fournisseur IA a refusé la requête ou est indisponible." });
     const output = (data.output || []).flatMap(x => x.content || []).filter(x => x.type === "output_text").map(x => x.text).join("\n");
     if (!output) return res.status(502).json({ error: "Réponse IA vide." });
-    const safe = output.replace(/<(?!\/?(?:h3|p|ul|ol|li|strong|em|br)\b)[^>]*>/gi, "").replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi, "");
+    const safe = output
+      .replace(/<\s*(script|style|iframe|object|svg)[^>]*>[\s\S]*?<\/\s*\1\s*>/gi, "")
+      .replace(/<[^>]*>/g, tag => {
+        const match = tag.match(/^<\s*(\/?)\s*(h3|p|ul|ol|li|strong|em|br)\s*\/?\s*>$/i);
+        if (!match) return "";
+        return "<" + (match[1] ? "/" : "") + match[2].toLowerCase() + ">";
+      });
     res.setHeader("Cache-Control", "no-store");
     return res.status(200).json({ html: safe, generated_at: new Date().toISOString(), model: process.env.OPENAI_MODEL || "gpt-4.1-mini", disclaimer: "Analyse automatisée à vérifier." });
   } catch {
