@@ -4,6 +4,9 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, urljoin
 
+from recherche_locale import search_articles
+from urllib.parse import parse_qs
+
 ROOT = Path(__file__).resolve().parent
 DB = ROOT / "veille.sqlite3"
 FEEDS = ROOT / "feeds.json"
@@ -52,7 +55,13 @@ class Handler(SimpleHTTPRequestHandler):
         raw=json.dumps(obj,ensure_ascii=False).encode()
         self.send_response(status); self.send_header("Content-Type","application/json; charset=utf-8"); self.end_headers(); self.wfile.write(raw)
     def do_GET(self):
-        if self.path=="/api/fiches":
+        if self.path.split("?")[0]=="/api/recherche":
+            params = parse_qs(urlparse(self.path).query)
+            try:
+                args = {k: params[k][0] for k in ("query","pays","theme","source","debut","fin") if k in params}
+                with connect() as c: self.reply(search_articles(c, **args))
+            except ValueError as e: self.reply({"error":str(e)},400)
+        elif self.path=="/api/fiches":
             with connect() as c: self.reply([dict(r) for r in c.execute("SELECT * FROM fiches ORDER BY id DESC")])
         elif self.path=="/api/articles":
             with connect() as c: self.reply([dict(r) for r in c.execute("SELECT * FROM articles ORDER BY rowid DESC")])
