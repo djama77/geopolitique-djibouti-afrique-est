@@ -32,3 +32,33 @@ test("déduplique les liens identiques", () => {
   const items = [{ lien: "https://example.org/a", titre: "A" }, { lien: "https://example.org/a", titre: "A bis" }];
   assert.equal(veille.deduplicate(items).length, 1);
 });
+
+const analyse = require("./analyse");
+async function invoke(handler, request) {
+  const response = {
+    code: 200, headers: {}, payload: null,
+    status(code) { this.code = code; return this; },
+    json(value) { this.payload = value; return this; },
+    setHeader(name, value) { this.headers[name] = value; }
+  };
+  await handler(request, response);
+  return response;
+}
+test("l’API d’analyse refuse les méthodes autres que POST", async () => {
+  const response = await invoke(analyse, { method: "GET", body: {} });
+  assert.equal(response.code, 405);
+});
+test("l’API d’analyse signale l’absence de clé IA sans exposer de secret", async () => {
+  const previous = process.env.OPENAI_API_KEY;
+  delete process.env.OPENAI_API_KEY;
+  const response = await invoke(analyse, { method: "POST", body: { article: {} } });
+  if (previous !== undefined) process.env.OPENAI_API_KEY = previous;
+  assert.equal(response.code, 503);
+});
+test("l’API d’analyse rejette un domaine externe non autorisé", async () => {
+  const previous = process.env.OPENAI_API_KEY;
+  process.env.OPENAI_API_KEY = "test-key-not-used";
+  const response = await invoke(analyse, { method: "POST", body: { article: { title: "Test", url: "https://example.org/article" } } });
+  if (previous === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previous;
+  assert.equal(response.code, 400);
+});
