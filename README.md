@@ -299,3 +299,16 @@ Au 27 décembre 2026, `feat/veille-v3` est en retard d'un commit sur `main`, san
 ### Première tranche d'amélioration
 
 Priorité : essais fonctionnels du prototype 0.3 et qualification des sources avant de développer la recherche multi-sources. Les résultats de tests restent à produire ; aucune validation d'exécution n'est revendiquée.
+
+
+## Séance 006 — Application web Vercel
+
+- [x] Interface responsive web/index.html : actualités, recherche locale, fiches acteurs/scénarios/événements et notes.
+- [x] Route /api/flux : collecte RSS à la demande sur deux sources prédéfinies, erreurs affichées.
+- [x] Déploiement de prévisualisation Vercel prêt : https://geodjibouti-r9l68cm06-diasporajog-7042.vercel.app
+- [ ] Vérifier dans le navigateur la collecte réelle et les parcours sur mobile.
+- [ ] Ajouter stockage cloud partagé et durable : les notes actuelles sont uniquement dans le navigateur, sans synchronisation.
+- [ ] Ajouter recherche multi-sources, carte événementielle et assistant IA sourcé ; non livrés dans cette version.
+- [ ] Valider avant fusion vers main et publication en production.
+
+Déploiement de prévisualisation : accès éventuellement soumis à la protection Vercel. Les flux peuvent être indisponibles selon les fournisseurs. Le prototype Python reste conservé séparément.
