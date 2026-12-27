@@ -8,14 +8,15 @@ const feeds = [
 
 // Mots-clés de périmètre : l'Afrique en général ne suffit pas à rendre un article pertinent.
 const topics = [
-  { name: "Djibouti", weight: 12, terms: ["djibouti", "djiboutien", "djiboutienne", "port de djibouti"] },
-  { name: "Éthiopie", weight: 7, terms: ["ethiopia", "ethiopian", "ethiopie", "éthiopien", "addis abeba", "addis-abeba", "abiy ahmed"] },
-  { name: "Somalie", weight: 7, terms: ["somalia", "somali", "somalie", "somaliland", "mogadiscio", "mogadishu", "puntland"] },
-  { name: "Érythrée", weight: 7, terms: ["eritrea", "erythree", "érythrée", "asmara"] },
-  { name: "Corne de l’Afrique", weight: 5, terms: ["horn of africa", "corne de l'afrique", "corne de l’afrique"] },
-  { name: "Mer Rouge et golfe d’Aden", weight: 5, terms: ["red sea", "mer rouge", "gulf of aden", "golfe d'aden", "golfe d’aden", "bab el-mandeb", "bab-el-mandeb"] },
-  { name: "Afrique de l’Est", weight: 3, terms: ["east africa", "afrique de l'est", "afrique de l’est", "igad"] },
-  { name: "Kenya et Soudan", weight: 2, terms: ["kenya", "nairobi", "sudan", "soudan", "khartoum"] }
+  { name: "Djibouti", weight: 12, core: true, terms: ["djibouti", "djiboutien", "djiboutienne", "port de djibouti"] },
+  { name: "Éthiopie", weight: 7, core: true, terms: ["ethiopia", "ethiopian", "ethiopie", "éthiopien", "addis abeba", "addis-abeba", "abiy ahmed"] },
+  { name: "Somalie", weight: 7, core: true, terms: ["somalia", "somali", "somalie", "somaliland", "mogadiscio", "mogadishu", "puntland", "berbera", "hargeisa"] },
+  { name: "Érythrée", weight: 7, core: true, terms: ["eritrea", "erythree", "érythrée", "asmara"] },
+  { name: "Corne de l’Afrique", weight: 5, core: true, terms: ["horn of africa", "corne de l'afrique", "corne de l’afrique"] },
+  { name: "Mer Rouge et golfe d’Aden", weight: 5, core: true, terms: ["red sea", "mer rouge", "gulf of aden", "golfe d'aden", "golfe d’aden", "bab el-mandeb", "bab-el-mandeb"] },
+  { name: "Afrique de l’Est", weight: 3, core: true, terms: ["east africa", "afrique de l'est", "afrique de l’est"] },
+  { name: "IGAD", weight: 4, core: true, terms: ["igad"] },
+  { name: "Kenya et Soudan", weight: 2, core: false, terms: ["kenya", "nairobi", "sudan", "soudan", "khartoum"] }
 ];
 
 function normalize(value = "") {
@@ -24,6 +25,8 @@ function normalize(value = "") {
 function scoreArticle(article) {
   const text = normalize([article.title, article.description].filter(Boolean).join(" "));
   const matched = topics.filter(topic => topic.terms.some(term => text.includes(normalize(term))));
+  const coreMatched = matched.some(topic => topic.core);
+  if (!coreMatched) return { score: 0, topics: [], djibouti: false };
   return { score: matched.reduce((sum, topic) => sum + topic.weight, 0), topics: matched.map(topic => topic.name), djibouti: matched.some(topic => topic.name === "Djibouti") };
 }
 function canonicalUrl(value) {
@@ -50,8 +53,10 @@ function deduplicate(items) {
   const seen = new Set();
   return items.filter(item => {
     const key = item.lien || normalize(item.titre);
-    if (seen.has(key)) return false;
+    const titleKey = normalize(item.titre).replace(/[^a-z0-9]+/g, " ").trim();
+    if (seen.has(key) || (titleKey && seen.has("title:" + titleKey))) return false;
     seen.add(key);
+    if (titleKey) seen.add("title:" + titleKey);
     return true;
   });
 }
