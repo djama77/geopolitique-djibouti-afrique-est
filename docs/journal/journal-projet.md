@@ -26,3 +26,9 @@
 - Document : [Cahier des charges V3](../cahier-des-charges-v3.md).
 - Décision : conserver la numérotation initiale ; ajouter quatre modules sans supprimer les précédents.
 - Prochaine tâche : qualifier les sources candidates et définir les données du prototype. Aucun module nouveau n'est encore développé.
+
+## Séance 003 — Préparation du prototype
+- Repérage documentaire des pages IGAD, Union africaine et Banque mondiale ; droits et flux non vérifiés.
+- Proposition du modèle de données V1 et maquette fonctionnelle du tableau de bord.
+- À valider : périmètre, sources, modèle et maquette. Aucun développement applicatif effectué.
+- Suite : compléter la qualification puis initialiser le prototype.
