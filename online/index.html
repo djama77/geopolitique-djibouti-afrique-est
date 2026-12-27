@@ -38,10 +38,17 @@ function render(){const rows=filtered();$('#count').textContent=rows.length+' ar
 function safeAnalysisHTML(raw){
  const doc=new DOMParser().parseFromString(String(raw||""),"text/html");
  const allowed=new Set(["H3","P","UL","OL","LI","STRONG","EM","BR"]);
- function clean(node){if(node.nodeType===Node.TEXT_NODE)return document.createTextNode(node.textContent||"");if(node.nodeType!==Node.ELEMENT_NODE)return document.createDocumentFragment();const fragment=document.createDocumentFragment();for(const child of node.childNodes){const safe=clean(child);if(allowed.has(node.tagName)){const wrapper=document.createElement(node.tagName.toLowerCase());wrapper.append(safe);fragment.append(wrapper);}else fragment.append(safe);}return fragment;}
+ function clean(node){
+  if(node.nodeType===Node.TEXT_NODE)return document.createTextNode(node.textContent||"");
+  if(node.nodeType!==Node.ELEMENT_NODE)return document.createDocumentFragment();
+  if(allowed.has(node.tagName)){const element=document.createElement(node.tagName.toLowerCase());for(const child of node.childNodes)element.append(clean(child));return element;}
+  const fragment=document.createDocumentFragment();for(const child of node.childNodes)fragment.append(clean(child));return fragment;
+ }
  const root=document.createElement("div");for(const child of doc.body.childNodes)root.append(clean(child));return root.innerHTML;
 }
-function readHistory(){try{return JSON.parse(localStorage.getItem("geodjibouti-analysis-history")||"[]").filter(x=>x&&typeof x.title==="string"&&typeof x.html==="string");}catch{return [];}}
+function readHistory(){
+ try{return JSON.parse(localStorage.getItem("geodjibouti-analysis-history")||"[]").filter(x=>{if(!x||typeof x.title!=="string"||typeof x.html!=="string"||typeof x.url!=="string")return false;try{return new URL(x.url).protocol==="https:";}catch{return false;}});}catch{return [];}
+}
 function saveHistory(article,html){
  try{const items=readHistory().filter(x=>x.url!==article.lien);items.unshift({title:article.titre,url:article.lien,source:article.source||"",date:article.date||"",saved_at:new Date().toISOString(),html});localStorage.setItem("geodjibouti-analysis-history",JSON.stringify(items.slice(0,20)));renderHistory();}catch{}
 }
