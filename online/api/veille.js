@@ -1,4 +1,5 @@
 const Parser = require("rss-parser");
+const { normalizePublication } = require("./lib/publication");
 const parser = new Parser({ timeout: 8000, headers: { "User-Agent": "GeoDjiboutiAI/0.3 (+regional news monitoring)" } });
 
 const feeds = [
@@ -56,7 +57,19 @@ function normalizeItem(item, source) {
   const date = item.isoDate || item.pubDate || item.updated || item["dc:date"] || "";
   const relevance = scoreArticle({ title: titre, description });
   if (!relevance.score) return null;
-  return { titre, lien, date, description, source, topics: relevance.topics, score: relevance.score, priority: relevance.djibouti ? "Djibouti" : "Régional" };
+  const publication = normalizePublication({
+    title: titre,
+    url: lien,
+    summary: description,
+    source_name: source,
+    published_at: date,
+    topics: relevance.topics,
+    collection_method: "rss",
+    content_type: "article",
+    access_status: "public"
+  });
+  // Keep legacy fields for the current interface while exposing the shared schema.
+  return { ...publication, titre, lien, date, description, source, topics: relevance.topics, score: relevance.score, priority: relevance.djibouti ? "Djibouti" : "Régional" };
 }
 function deduplicate(items) {
   const seen = new Set();
