@@ -1,0 +1,18 @@
+[
+  {
+    "nom": "BBC Afrique",
+    "url": "https://feeds.bbci.co.uk/afrique/rss.xml",
+    "pays": "Afrique",
+    "theme": "Actualité",
+    "lat": 0,
+    "lon": 20
+  },
+  {
+    "nom": "ONU Info Afrique",
+    "url": "https://news.un.org/feed/subscribe/fr/news/region/africa/feed/rss.xml",
+    "pays": "Afrique",
+    "theme": "Diplomatie",
+    "lat": 0,
+    "lon": 20
+  }
+]
