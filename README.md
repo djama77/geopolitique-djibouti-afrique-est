@@ -195,3 +195,14 @@ Arborescence proposée uniquement : les dossiers seront créés progressivement 
 - À valider : périmètre et ordre de priorité.
 - Prochaine action : qualifier les sources et créer les premiers documents de travail.
 - Rythme : séances indépendantes selon les disponibilités ; chaque séance se termine par un commit et une mise à jour du suivi.
+
+
+## 17. Séance 002 — Documentation du projet
+
+Documents créés :
+- [Registre des sources](docs/sources/registre-sources.md)
+- [Architecture prévisionnelle](docs/architecture/architecture.md)
+- [Journal du projet](docs/journal/journal-projet.md)
+- [Feuille de route](docs/roadmap.md)
+
+Prochaine tâche : qualifier les sources et définir le modèle de données. Le périmètre et les choix techniques restent à valider. Chaque séance se termine par une mise à jour du journal et de la feuille de route.
