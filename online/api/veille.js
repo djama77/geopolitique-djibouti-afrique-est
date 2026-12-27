@@ -24,8 +24,14 @@ function normalize(value = "") {
 }
 function isNonGeopolitical(article) {
   const title = normalize(article.title || "");
+  const words = title.split(/[^a-z0-9]+/).filter(Boolean);
   const exclusions = ["football", "soccer", "afcon", "africa cup", "basketball", "cricket", "tennis", "rugby", "volleyball", "sports", "sport", "match", "league", "championship", "championnat", "boxe", "boxing", "music", "concert", "film", "cinema", "fashion", "recette", "recipe"];
-  return exclusions.some(term => new RegExp("\\b" + term.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\function scoreArticle(article) {") + "\\b", "i").test(title));
+  return exclusions.some(term => {
+    const phrase = term.split(" ");
+    return words.some((word, index) => phrase.every((part, offset) => words[index + offset] === part));
+  });
+}
+function scoreArticle(article) {") + "\\b", "i").test(title));
 }
 function scoreArticle(article) {
   const text = normalize([article.title, article.description].filter(Boolean).join(" "));
