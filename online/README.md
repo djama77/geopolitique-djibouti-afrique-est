@@ -1,0 +1,2 @@
+# Version en ligne
+Déployer le répertoire `online` comme racine Vercel. API serveur RSS et interface responsive. Aucun serveur local requis. Les flux doivent être qualifiés avant diffusion publique. Prototype sans stockage persistant ni IA : ces fonctions restent à intégrer avec une base hébergée et un fournisseur configuré.
