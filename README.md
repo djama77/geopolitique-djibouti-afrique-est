@@ -291,3 +291,11 @@ Le dossier `prototype-v03/` reprend la veille RSS, SQLite, les filtres et la com
 - [ ] Valider les changements en revue avant toute fusion dans `main`.
 
 Ne pas confondre spécification, code présent et fonctionnalité testée. Les scénarios restent des hypothèses, pas des prédictions certaines. Le prototype local ne doit pas être publié tel quel.
+
+### Comparaison des branches
+
+Au 27 décembre 2026, `feat/veille-v3` est en retard d'un commit sur `main`, sans commit propre selon la comparaison GitHub. Aucune fusion de cette branche n'est nécessaire à ce stade. Recontrôler si elle évolue.
+
+### Première tranche d'amélioration
+
+Priorité : essais fonctionnels du prototype 0.3 et qualification des sources avant de développer la recherche multi-sources. Les résultats de tests restent à produire ; aucune validation d'exécution n'est revendiquée.
