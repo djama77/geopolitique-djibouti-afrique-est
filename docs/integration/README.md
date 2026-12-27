@@ -1,0 +1,55 @@
+# Intégration progressive des moteurs OSINT
+
+**Branche :** `feat/integration-osint-scraping-engine`  
+**Dépôt hôte :** `djama77/geopolitique-djibouti-afrique-est`  
+**Statut :** lot 0 engagé — cadrage et contrat d'intégration.
+
+## Décision d'architecture
+
+GeoDjibouti AI reste l'application principale et la source de vérité fonctionnelle. Les deux projets externes sont intégrés comme composants isolés :
+
+- **Ethiopian Related News Scraping Engine** : connecteurs de collecte multilingue et extraction de publications.
+- **OSINT Monitor** : pipeline de normalisation, dédoublonnage, résolution d'entités, regroupement d'événements et aide à l'analyse.
+
+Aucun remplacement global du frontend, du backend ou du modèle de données existant n'est autorisé dans cette phase.
+
+## Règles de préservation
+
+1. Ne pas modifier la branche `main`.
+2. Ne pas écraser les prototypes et modules GeoDjibouti existants.
+3. Isoler les adaptateurs sous `backend/integrations/` ou dans le chemin backend déjà en place, après vérification de l'arborescence.
+4. Ne pas importer les bases, secrets, sessions Telegram, caches ou données personnelles des projets sources.
+5. Conserver pour chaque publication son URL, sa source, ses dates et sa langue.
+6. L'IA doit distinguer faits rapportés, déclarations, hypothèses et analyses.
+7. Toute synthèse doit pointer vers les publications qui la fondent.
+8. Toute collecte doit respecter les conditions d'accès et de réutilisation des sources.
+
+## Périmètre géographique initial
+
+Djibouti, Éthiopie, Somalie, Érythrée, Kenya, Soudan et espaces maritimes de la mer Rouge et du golfe d'Aden. Les extensions régionales seront documentées et configurables.
+
+## Lots
+
+| Lot | Contenu | État |
+|---|---|---|
+| 0 | Vérification du dépôt, branche dédiée, contrat de données et règles d'intégration | En cours |
+| 1 | Adaptateur du Scraping Engine : RSS/HTML autorisé, langues, provenance | À faire |
+| 2 | Adaptateur OSINT Monitor : pipeline et processeurs réutilisables | À faire |
+| 3 | Normalisation, dédoublonnage intersources et catalogue des sources | À faire |
+| 4 | Persistance et migrations, après validation du backend existant | À faire |
+| 5 | Entités, événements, relations et corroboration | À faire |
+| 6 | API et raccordement progressif à l'interface GeoDjibouti | À faire |
+| 7 | Tests, sécurité, documentation et recette | À faire |
+
+## Critères d'acceptation
+
+- Les parcours existants de GeoDjibouti restent fonctionnels.
+- Les connecteurs peuvent être activés ou désactivés indépendamment.
+- Une publication conserve sa provenance et sa date de collecte.
+- Le dédoublonnage ne supprime pas les sources distinctes d'un même événement.
+- Une synthèse ne présente pas une inférence comme un fait établi.
+- Les tests automatisés et les tests de parcours sont documentés avant proposition de fusion.
+
+## État des vérifications
+
+Le README de la branche principale décrit une architecture cible React/Next.js, FastAPI, PostgreSQL/pgvector et PWA, mais le dépôt doit encore être inventorié fichier par fichier avant de choisir les points d'insertion. Les archives sources ont fait l'objet d'un examen statique préalable ; leurs tests d'exécution n'ont pas encore été lancés dans l'environnement du dépôt hôte.
