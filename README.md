@@ -127,3 +127,71 @@ S’inspirer des fonctionnalités sans copier de code avant vérification des li
 ## 15. Évolutions et gouvernance
 
 Toute modification importante du périmètre doit être documentée. Les analyses sont des aides à la décision, non des faits établis par l’IA. Les contenus doivent être vérifiés par un humain avant diffusion.
+
+
+## 16. Phase 1 — Cadrage et inventaire des sources
+
+### 16.1 Prototype minimal (proposition à valider)
+
+Priorité : Djibouti, puis Éthiopie, Somalie, Érythrée, Kenya et Soudan. Extension progressive aux autres pays de la région. Les acteurs internationaux sont suivis lorsqu'ils ont un lien documenté avec la région.
+
+Premier parcours : ajouter une source publique autorisée → collecter ses publications → classer par pays et thème → rechercher → afficher sur une carte si la localisation est vérifiée → produire une note sourcée.
+
+Premier périmètre : tableau de bord, catalogue de sources, collecte RSS ou import manuel, recherche, fiches événements et carte. L'IA avancée, les notifications et l'application Android dédiée viennent ensuite.
+
+### 16.2 Inventaire initial des sources institutionnelles
+
+| ID | Source | Couverture | Usage | Adresse | État |
+|---|---|---|---|---|---|
+| S01 | Présidence de Djibouti | Djibouti | Institutions, diplomatie | https://www.presidence.dj/ | À qualifier |
+| S02 | Journal officiel de Djibouti | Djibouti | Textes et décisions | https://www.journalofficiel.dj/ | À qualifier |
+| S03 | INSTAD | Djibouti | Statistiques, économie, population | https://instad.dj/ | À qualifier |
+| S04 | IGAD | Afrique de l'Est | Coopération régionale | https://igad.int/ | À qualifier |
+| S05 | Union africaine | Afrique | Institutions et coopération | https://au.int/ | À qualifier |
+| S06 | Banque mondiale | International | Développement, économie | https://www.worldbank.org/ | À qualifier |
+| S07 | Banque africaine de développement | Afrique | Économie et projets | https://www.afdb.org/ | À qualifier |
+| S08 | Nations unies | International | Rapports et coopération | https://www.un.org/ | À qualifier |
+
+Ces adresses sont des points de départ. La disponibilité des flux RSS, API, droits de réutilisation et fréquences de mise à jour reste à vérifier pour chaque source avant automatisation.
+
+### 16.3 Fiche de qualification
+
+Pour chaque source : identifiant, nom, URL, institution, pays, langue, thèmes, type de contenu, mode d'accès, conditions de réutilisation, fréquence, date de vérification, niveau de confiance justifié et observations.
+
+Une source institutionnelle n'est pas automatiquement neutre : distinguer ses déclarations des faits corroborés. Ajouter progressivement des médias indépendants et des publications de recherche, en documentant leur provenance.
+
+### 16.4 Tâches de la prochaine séance
+
+- [x] Créer le dépôt et le README.
+- [x] Définir un premier périmètre de prototype (proposition).
+- [x] Constituer un inventaire institutionnel initial.
+- [ ] Valider le périmètre et les pays prioritaires.
+- [ ] Vérifier les modalités de collecte de S01 à S08.
+- [ ] Ajouter des sources médiatiques et de recherche.
+- [ ] Créer l'arborescence du projet.
+- [ ] Préparer la première maquette du tableau de bord.
+
+### 16.5 Organisation proposée du dépôt
+
+```text
+geopolitique-djibouti-afrique-est/
+├── README.md
+├── docs/
+│   ├── sources/
+│   ├── architecture/
+│   └── journal/
+├── frontend/
+├── backend/
+├── data/
+├── mobile/
+└── tests/
+```
+
+Arborescence proposée uniquement : les dossiers seront créés progressivement avec leur contenu utile. Ne pas déposer de données personnelles, de secrets ou de contenus protégés sans autorisation.
+
+### 16.6 Journal de séance 001
+
+- Réalisé : initialisation du dépôt et cahier des charges ; proposition de périmètre minimal et inventaire de huit sources.
+- À valider : périmètre et ordre de priorité.
+- Prochaine action : qualifier les sources et créer les premiers documents de travail.
+- Rythme : séances indépendantes selon les disponibilités ; chaque séance se termine par un commit et une mise à jour du suivi.
