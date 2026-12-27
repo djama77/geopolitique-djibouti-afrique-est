@@ -264,3 +264,30 @@ Le dossier `prototype-v03/` reprend la veille RSS, SQLite, les filtres et la com
 ## Revue de validation 0.3 — 27 décembre 2026
 
 [Rapport de validation](docs/validation-0.3.md). Revue statique effectuée ; validation définitive en attente des tests d’exécution et de la décision du porteur. Ne pas exposer le serveur de démonstration sur Internet. La version 0.3 ne constitue pas la livraison de l’IA ni de l’application Android.
+
+
+## 21. Audit de reprise et améliorations prioritaires
+
+État au 27 décembre 2026 : revue documentaire du prototype 0.3, sans validation d'exécution. La branche `feat/veille-v3` doit être comparée avant toute intégration.
+
+| Priorité | Amélioration | Critère de réception |
+|---|---|---|
+| P1 | Tester collecte, erreurs et persistance | Résultats consignés par flux et après redémarrage |
+| P1 | Unifier le point de reprise et les données 0.2/0.3 | Migration sur copie, comptages et retour arrière vérifiés |
+| P1 | Recherche à la demande et filtres | Résultats datés par pays, thème et période ; absence de résultat explicite |
+| P1 | Qualification des sources | Provenance, date, droits et limites renseignés |
+| P2 | Comparaison multi-sources | Faits, déclarations, divergences et liens distingués |
+| P2 | Acteurs, relations et événements | Fiches reliées aux preuves ; carte des événements avec précision |
+| P2 | Rapports et assistant sourcé | Citations vérifiables, limites et validation humaine |
+| P3 | Scénarios et indicateurs | Hypothèses datées, incertitude et suivi rétrospectif |
+| P3 | PWA et Android | Parcours mobile vérifiés avant application dédiée |
+
+### Séance 005 — audit et reprise
+- [x] Relire le README, la feuille de route et le rapport 0.3.
+- [x] Distinguer fonctions prévues, manuelles et non validées.
+- [ ] Comparer `feat/veille-v3` à la base avant intégration.
+- [ ] Exécuter les essais fonctionnels de collecte et persistance.
+- [ ] Vérifier la recherche et les sources, puis enrichir progressivement les modules 17–20.
+- [ ] Valider les changements en revue avant toute fusion dans `main`.
+
+Ne pas confondre spécification, code présent et fonctionnalité testée. Les scénarios restent des hypothèses, pas des prédictions certaines. Le prototype local ne doit pas être publié tel quel.
