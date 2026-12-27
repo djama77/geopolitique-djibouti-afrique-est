@@ -26,12 +26,12 @@
 ## Quatrième tranche de fiabilisation
 - Le filtre exige maintenant au moins un thème central (Djibouti, Éthiopie, Somalie, Érythrée, Corne, mer Rouge, Afrique de l’Est ou IGAD). Les sujets génériques sur le Soudan ou le Kenya ne sont plus retenus sans lien central explicite.
 - Les résultats GDELT sont limités aux langues française, anglaise, somalie et arabe lorsque la langue est fournie.
-- Les résultats de recherche externe sont marqués « À vérifier » ; leur présence dans l’index n’équivaut pas à une validation éditoriale.
+- Les résultats de recherche externe sont marqués « À vérifier » ; leur présence dans l’index n’équivaut pas à une validation éditoriale. GDELT a renvoyé une limitation temporaire (HTTP 429) lors du test réel ; le fallback RSS Google News a donc été ajouté.
 - Les titres strictement identiques sont dédoublonnés même lorsque les URL diffèrent.
 - Le tableau de veille classe les articles portant sur Djibouti avant les autres résultats et indique la nature de la source.
 
 ## Troisième tranche codée dans cette branche
-- Ajout d’une recherche de presse internationale via le moteur public GDELT DOC, limitée à une requête régionale ciblant Djibouti et les pays/enjeux voisins.
+- Ajout d’une recherche de presse internationale via GDELT DOC, avec un flux Google News RSS en secours lorsque le moteur principal est temporairement limité. La recherche cible Djibouti et les pays/enjeux voisins.
 - Recherche sur les sept derniers jours, résultats normalisés, filtrés par pertinence et dédoublonnés ; Djibouti est classé en priorité.
 - Bouton « Recherche presse internationale » dans l’interface, ajout des nouveaux résultats à la veille existante.
 - Liste de domaines de médias autorisés pour l’analyse IA élargie ; possibilité de compléter la liste via la variable secrète/configuration `GDELT_ALLOWED_DOMAINS` (domaines séparés par des virgules).
