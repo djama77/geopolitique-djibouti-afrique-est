@@ -23,18 +23,25 @@
 - Ajout de tests Node natifs sur la pertinence, la normalisation des URL, la sécurité du schéma, l’extraction RSS et le dédoublonnage.
 - Le nettoyage du HTML renvoyé par le modèle IA n’autorise plus les attributs HTML ni les balises actives.
 
+## Troisième tranche codée dans cette branche
+- Ajout d’une recherche de presse internationale via le moteur public GDELT DOC, limitée à une requête régionale ciblant Djibouti et les pays/enjeux voisins.
+- Recherche sur les sept derniers jours, résultats normalisés, filtrés par pertinence et dédoublonnés ; Djibouti est classé en priorité.
+- Bouton « Recherche presse internationale » dans l’interface, ajout des nouveaux résultats à la veille existante.
+- Liste de domaines de médias autorisés pour l’analyse IA élargie ; possibilité de compléter la liste via la variable secrète/configuration `GDELT_ALLOWED_DOMAINS` (domaines séparés par des virgules).
+- Tests unitaires de conversion des dates GDELT et de pertinence des résultats.
+
 ## Première tranche codée dans cette branche
 - Refonte de `online/index.html` : interface responsive en deux panneaux, veille filtrée par périmètre régional, recherche, période, sélection d’article, ouverture de la source et zone d’analyse scrollable.
 - Ajout de `online/api/analyse.js` : endpoint d’analyse à la demande avec contrôle de méthode, validation d’URL, liste de domaines autorisés, variable secrète `OPENAI_API_KEY`, modèle configurable `OPENAI_MODEL`, réponses d’erreur explicites.
 - L’analyse est volontairement prudente : elle ne doit pas prétendre avoir lu l’article complet lorsque seuls les métadonnées et l’extrait du flux sont disponibles.
 
 ## Configuration requise avant l’analyse IA en production
-Dans Vercel, définir `OPENAI_API_KEY` comme variable secrète. Optionnel : `OPENAI_MODEL`. Ne jamais inscrire la clé dans le dépôt ni dans le navigateur.
+Dans Vercel, définir `OPENAI_API_KEY` comme variable secrète. Optionnel : `OPENAI_MODEL` et `GDELT_ALLOWED_DOMAINS` (liste de domaines séparés par des virgules pour les médias approuvés). Ne jamais inscrire les clés dans le dépôt ni dans le navigateur.
 
 ## Points restant bloquants / à traiter dans les lots suivants
 - Les deux flux actuels (BBC Afrique et ONU Info Afrique) restent généralistes et insuffisants pour une veille complète centrée Djibouti. Le filtrage lexical améliore la pertinence mais ne garantit pas une classification parfaite. Chaque source supplémentaire devra être vérifiée (flux actif, langue, périmètre, conditions d’utilisation et droit de republication des extraits).
 - Le filtrage géographique par mots-clés est une première barrière, pas une classification sémantique parfaite ; il doit être renforcé côté collecte et testé.
-- L’endpoint IA n’effectue pas de recherche documentaire externe et ne télécharge pas le texte intégral des articles. La synthèse est limitée aux informations transmises.
+- L’endpoint IA ne télécharge pas le texte intégral des articles. La recherche GDELT fournit des références (titre, URL, domaine et date) ; elle ne constitue pas une vérification des faits ni un accès garanti au texte intégral. La synthèse doit signaler ces limites.
 - Pas encore de base de données hébergée, de planificateur de collecte ni d’historique multi-utilisateur.
 - Les tests automatisés et le contrôle de sécurité doivent précéder la mise en production.
 
