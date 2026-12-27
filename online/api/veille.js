@@ -31,8 +31,6 @@ function isNonGeopolitical(article) {
     return words.some((word, index) => phrase.every((part, offset) => words[index + offset] === part));
   });
 }
-function scoreArticle(article) {") + "\\b", "i").test(title));
-}
 function scoreArticle(article) {
   const text = normalize([article.title, article.description].filter(Boolean).join(" "));
   const matched = topics.filter(topic => topic.terms.some(term => text.includes(normalize(term))));
