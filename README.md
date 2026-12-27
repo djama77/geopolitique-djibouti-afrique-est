@@ -229,3 +229,10 @@ La V3 conserve les 16 modules initiaux et ajoute les modules 17 à 20. Elle pré
 **Prochaine étape avant développement :** qualifier les sources, valider le modèle de données et le périmètre du prototype, puis réaliser une première maquette du tableau de bord. Aucun des nouveaux modules n’est considéré comme développé.
 
 Détail complet : [Cahier des charges V3](docs/cahier-des-charges-v3.md).
+
+## 19. Séance 003 — Préparation du prototype
+- [Qualification initiale des sources](docs/sources/qualification-initiale.md) : trois pages institutionnelles repérées ; droits et flux à vérifier.
+- [Modèle de données V1](docs/architecture/modele-donnees-v1.md) : proposition à valider.
+- [Maquette fonctionnelle V1](docs/maquettes/tableau-de-bord-v1.md) : spécification ordinateur et Android.
+
+Prochaine étape : valider ces propositions, compléter la qualification des sources, puis initialiser le prototype. Aucun moteur de collecte ni application n’est encore déployé.
