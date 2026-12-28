@@ -14,7 +14,7 @@ const pub = (id, source_id, title, url, date = "2026-12-28T00:00:00Z") => ({
 
 test("normalisation traite les accents et les caractères Unicode", () => {
   assert.equal(normalizeText("Éthiopie — Djibouti"), "ethiopie djibouti");
-  assert.ok(normalizeText("إثيوبيا").includes("إثيوبيا"));
+  assert.equal(normalizeText("إثيوبيا"), "اثيوبيا");
 });
 
 test("résout les alias régionaux vers des entités canoniques", () => {
