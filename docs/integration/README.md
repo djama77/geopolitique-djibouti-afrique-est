@@ -34,8 +34,8 @@ Djibouti, Éthiopie, Somalie, Érythrée, Kenya, Soudan et espaces maritimes de 
 |---|---|---|
 | 0 | Vérification du dépôt, branche dédiée, contrat de données et règles d'intégration | Terminé |
 | 1 | Adaptateur du Scraping Engine : RSS/HTML autorisé, langues, provenance | Implémentation initiale — 8 flux configurés, tests en cours, disponibilité réelle à confirmer |
-| 2 | Adaptateur OSINT Monitor : pipeline et processeurs réutilisables | Implémentation initiale — moteur JS isolé et tests en cours |
-| 3 | Normalisation, dédoublonnage intersources et catalogue des sources | À faire |
+| 2 | Adaptateur OSINT Monitor : pipeline et processeurs réutilisables | Terminé — moteur JS raccordé, 45 tests réussis |
+| 3 | Normalisation, dédoublonnage intersources et catalogue des sources | Déjà couvert par les lots 1 et 2 ; enrichissement de la preuve en cours |
 | 4 | Persistance et migrations, après validation du backend existant | À faire |
 | 5 | Entités, événements, relations et corroboration | À faire |
 | 6 | API et raccordement progressif à l'interface GeoDjibouti | À faire |
@@ -84,3 +84,11 @@ Un moteur indépendant est ajouté dans `online/api/lib/osint-processing.js`. Il
 - Explication des rapprochements et statut explicite `candidate_requires_human_review`.
 
 Le moteur est raccordé au résultat de l'API RSS sans retirer les champs historiques. Il n'évalue pas la véracité d'une information et ne transforme pas le nombre de sources en preuve : la corroboration reste à examiner par un analyste.
+
+## Lot 3 — corroboration, contradictions et notes sourcées
+
+Le travail commence par une couche d'évidence explicable. Les sources sont regroupées par éditeur ou groupe éditorial afin de ne pas compter quatre éditions linguistiques d'un même média comme quatre confirmations indépendantes. Les résultats distinguent « source unique » et « plusieurs groupes éditoriaux à examiner » ; aucun niveau « confirmé » n'est attribué par simple comptage.
+
+Les contradictions sont des signaux candidats détectés à partir de formulations explicites d'affirmation et de démenti, avec entités et contenu textuel communs. Elles ne sont pas tranchées automatiquement.
+
+Les notes analytiques doivent contenir des références stables (S1, S2...), les URL, dates, éditeurs, extraits réellement disponibles et les limites documentaires. Les titres et extraits RSS ne seront jamais présentés comme une lecture intégrale des articles.
