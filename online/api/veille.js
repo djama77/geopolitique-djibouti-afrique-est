@@ -2,6 +2,7 @@ const Parser = require("rss-parser");
 const { normalizePublication } = require("./lib/publication");
 const { sources, SUPPORTED_LANGUAGES } = require("./lib/regional-sources");
 const { processPublications } = require("./lib/osint-processing");
+const { enrichEventsWithEvidence } = require("./lib/analysis-evidence");
 const parser = new Parser({ timeout: 8000, headers: { "User-Agent": "GeoDjiboutiAI/0.3 (+regional news monitoring)" } });
 
 const feeds = sources.filter(source => source.enabled && source.url).map(source => ({
@@ -103,10 +104,11 @@ async function handler(req, res) {
   }
   const osint = processPublications(results.flatMap(result => result.articles));
   const all = osint.publications;
+  const enrichedEvents = enrichEventsWithEvidence(osint.events, all);
   all.sort((a, b) => Number(b.priority === "Djibouti") - Number(a.priority === "Djibouti") || b.score - a.score || (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
   const grouped = results.map(result => ({ ...result, articles: all.filter(article => article.source === result.source) }));
   res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
-  return res.status(200).json({ collecte: new Date().toISOString(), total: all.length, perimetre: "Djibouti prioritaire ; Corne de l’Afrique, mer Rouge et Afrique de l’Est en complément", langues_prises_en_charge: SUPPORTED_LANGUAGES, sources_configurees: feeds.length, traitement_osint: osint.stats, evenements: osint.events, rapprochements_inter_sources: osint.crossSourceMatches, results: grouped });
+  return res.status(200).json({ collecte: new Date().toISOString(), total: all.length, perimetre: "Djibouti prioritaire ; Corne de l’Afrique, mer Rouge et Afrique de l’Est en complément", langues_prises_en_charge: SUPPORTED_LANGUAGES, sources_configurees: feeds.length, traitement_osint: { ...osint.stats, contradictions_potentielles: enrichedEvents.reduce((sum, event) => sum + event.potential_contradictions.length, 0) }, evenements: enrichedEvents, rapprochements_inter_sources: osint.crossSourceMatches, results: grouped });
 }
 module.exports = handler;
 module.exports.normalize = normalize;
