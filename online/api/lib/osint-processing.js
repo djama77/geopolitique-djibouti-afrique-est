@@ -117,7 +117,7 @@ function deduplicatePublications(input = [], options = {}) {
           left_source: existing.source_name || existing.source || existing.source_id || "unknown",
           right_source: item.source_name || item.source || item.source_id || "unknown",
           similarity: sameUrl || sameHash ? 1 : Number(similarity.toFixed(3)),
-          relation: "cross_source_corrobation_candidate"
+          relation: "cross_source_corroboration_candidate"
         });
       }
     }
