@@ -94,7 +94,7 @@ test("écarte les articles GDELT en langue non retenue", () => {
 });
 test("conserve les articles GDELT en somali", () => {
   const item = recherche.mapArticle({ title: "Somalia political update", url: "https://example.org/a", language: "Somali" });
-  assert.equal(item.langue, "Somali");
+  assert.equal(item.langue, "so");
 });
 
 test("écarte un résultat sportif mentionnant Djibouti", () => {
