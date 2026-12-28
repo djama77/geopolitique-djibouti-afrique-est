@@ -3,7 +3,7 @@
   "version": "0.4.0",
   "private": true,
   "scripts": {
-    "check": "node --check api/veille.js && node --check api/lib/publication.js && node --check api/lib/regional-sources.js && node --check api/lib/osint-processing.js && node --check api/analyse.js && node --check api/recherche.js && node --check api/status.js && node --check sw.js && node -e \"JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))\" && node -e \"const fs=require('fs'),vm=require('vm'),html=fs.readFileSync('index.html','utf8'),start=html.indexOf('<script>'),end=html.lastIndexOf('</script>');if(start<0||end<0)throw Error('Inline script missing');new vm.Script(html.slice(start+8,end));\" && node --test api/veille.test.js api/lib/publication.test.js api/lib/regional-sources.test.js api/lib/osint-processing.test.js"
+    "check": "node --check api/veille.js && node --check api/lib/publication.js && node --check api/lib/regional-sources.js && node --check api/lib/osint-processing.js && node --check api/lib/analysis-evidence.js && node --check api/analyse.js && node --check api/recherche.js && node --check api/status.js && node --check sw.js && node -e \"JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))\" && node -e \"const fs=require('fs'),vm=require('vm'),html=fs.readFileSync('index.html','utf8'),start=html.indexOf('<script>'),end=html.lastIndexOf('</script>');if(start<0||end<0)throw Error('Inline script missing');new vm.Script(html.slice(start+8,end));\" && node --test api/veille.test.js api/lib/publication.test.js api/lib/regional-sources.test.js api/lib/osint-processing.test.js api/lib/analysis-evidence.test.js"
   },
   "dependencies": {
     "rss-parser": "^3.13.0"
