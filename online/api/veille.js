@@ -49,7 +49,7 @@ function canonicalUrl(value) {
     return url.toString();
   } catch { return null; }
 }
-function normalizeItem(item, source, declaredLanguage = "und", sourceId = null, country = null) {
+function normalizeItem(item, source, declaredLanguage = "und", sourceId = null, country = null, publisherGroup = null, sourceClass = "unknown") {
   const lien = canonicalUrl(item.link || item.guid);
   if (!lien) return null;
   const titre = String(item.title || "").trim();
@@ -73,7 +73,7 @@ function normalizeItem(item, source, declaredLanguage = "und", sourceId = null, 
     access_status: "public"
   });
   // Keep legacy fields for the current interface while exposing the shared schema.
-  return { ...publication, langue: publication.language, titre, lien, date, description, source, topics: relevance.topics, score: relevance.score, priority: relevance.djibouti ? "Djibouti" : "Régional" };
+  return { ...publication, publisher_group: publisherGroup || sourceId || source, source_class: sourceClass, langue: publication.language, titre, lien, date, description, source, topics: relevance.topics, score: relevance.score, priority: relevance.djibouti ? "Djibouti" : "Régional" };
 }
 function deduplicate(items) {
   const seen = new Set();
@@ -89,7 +89,7 @@ function deduplicate(items) {
 async function collectFeed(feed) {
   try {
     const parsed = await parser.parseURL(feed.url);
-    const articles = (parsed.items || []).slice(0, 60).map(item => normalizeItem(item, feed.nom, feed.language, feed.id, feed.country)).filter(Boolean);
+    const articles = (parsed.items || []).slice(0, 60).map(item => normalizeItem(item, feed.nom, feed.language, feed.id, feed.country, feed.publisher_group, feed.source_class)).filter(Boolean);
     return { source: feed.nom, source_id: feed.id, language: feed.language, country: feed.country, validation: feed.validation, type: feed.type, total_lus: (parsed.items || []).length, articles };
   } catch {
     return { source: feed.nom, source_id: feed.id, language: feed.language, country: feed.country, validation: feed.validation, type: feed.type, erreur: "Flux indisponible", articles: [] };
