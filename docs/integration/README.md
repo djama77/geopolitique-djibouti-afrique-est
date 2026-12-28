@@ -34,7 +34,7 @@ Djibouti, Éthiopie, Somalie, Érythrée, Kenya, Soudan et espaces maritimes de 
 |---|---|---|
 | 0 | Vérification du dépôt, branche dédiée, contrat de données et règles d'intégration | Terminé |
 | 1 | Adaptateur du Scraping Engine : RSS/HTML autorisé, langues, provenance | Implémentation initiale — 8 flux configurés, tests en cours, disponibilité réelle à confirmer |
-| 2 | Adaptateur OSINT Monitor : pipeline et processeurs réutilisables | À faire |
+| 2 | Adaptateur OSINT Monitor : pipeline et processeurs réutilisables | Implémentation initiale — moteur JS isolé et tests en cours |
 | 3 | Normalisation, dédoublonnage intersources et catalogue des sources | À faire |
 | 4 | Persistance et migrations, après validation du backend existant | À faire |
 | 5 | Entités, événements, relations et corroboration | À faire |
@@ -71,3 +71,16 @@ Langues normalisées par le contrat : français (`fr`), anglais (`en`), arabe (`
 La collecte est limitée à huit requêtes simultanées pour éviter de solliciter sans contrôle un grand nombre de sites. Les sources candidates ne sont pas réputées validées : chaque flux peut être indisponible et son erreur est isolée sans bloquer les autres. La validation opérationnelle doit mesurer les réponses RSS réelles, la pertinence des articles et les conditions d'accès avant de déclarer les sources fiables.
 
 **Limite connue :** la prise en charge du code langue amharique est prête, mais aucun flux amharique n'est activé tant qu'une URL RSS adaptée n'a pas été vérifiée.
+
+## Lot 2 — dédoublonnage, entités et événements
+
+Un moteur indépendant est ajouté dans `online/api/lib/osint-processing.js`. Il reprend les principes fonctionnels utiles d'OSINT Monitor sans importer ses dépendances Python ni son code source.
+
+- Dédoublonnage exact et proche, avec fenêtre temporelle configurable.
+- Comparaison tenant compte de la source : une publication d'un autre média n'est pas supprimée parce qu'elle ressemble à une première publication.
+- Conservation de rapprochements intersources comme candidats de corroboration.
+- Résolution déterministe d'entités géographiques, institutionnelles et d'infrastructures régionales ; pas de profilage individuel.
+- Regroupement prudent d'articles en événements candidats, sur similarité textuelle, entités communes et proximité temporelle.
+- Explication des rapprochements et statut explicite `candidate_requires_human_review`.
+
+Le moteur est raccordé au résultat de l'API RSS sans retirer les champs historiques. Il n'évalue pas la véracité d'une information et ne transforme pas le nombre de sources en preuve : la corroboration reste à examiner par un analyste.
