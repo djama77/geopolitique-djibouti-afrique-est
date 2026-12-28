@@ -97,8 +97,8 @@ async function collectFeed(feed) {
 async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "Méthode non autorisée" });
   const results = [];
-  for (let index = 0; index < feeds.length; index += 4) {
-    results.push(...await Promise.all(feeds.slice(index, index + 4).map(collectFeed)));
+  for (let index = 0; index < feeds.length; index += 8) {
+    results.push(...await Promise.all(feeds.slice(index, index + 8).map(collectFeed)));
   }
   const all = deduplicate(results.flatMap(result => result.articles));
   all.sort((a, b) => Number(b.priority === "Djibouti") - Number(a.priority === "Djibouti") || b.score - a.score || (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
