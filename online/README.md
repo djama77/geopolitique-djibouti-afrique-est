@@ -22,11 +22,13 @@ La version en ligne est préparée comme PWA installable depuis le navigateur An
 ## Fonctionnalités actuelles
 - Catalogue régional de 21 sources et candidats ; huit flux activés pour les essais initiaux, avec validation opérationnelle encore nécessaire.
 - Filtrage lexical multilingue et priorité Djibouti ; langues traitées : français, anglais, arabe, somali, amharique et swahili (aucun flux amharique activé à ce stade).
-- Recherche presse internationale GDELT sur les sept derniers jours, avec secours Google News RSS en cas de limitation temporaire.
+- Recherche presse internationale GDELT sur les sept derniers jours, avec secours Google News RSS en cas de limitation temporaire ; les résultats passent aussi par le traitement OSINT.
 - Extraction du nom du média lorsque celui-ci est présent dans le titre du flux ; toutes les sources découvertes restent marquées « À vérifier ».
 - Exclusion initiale des résultats manifestement sportifs ou culturels.
 - Lecture des métadonnées et ouverture de l’article chez l’éditeur.
 - Dédoublonnage tenant compte des sources, résolution d'entités régionales et regroupement d'événements candidats.
+- Tableau de bord avec une liste distincte des événements candidats, leurs publications, groupes éditoriaux et signaux de contradictions à examiner.
+- Analyse d'un dossier multi-publications avec références [S1], [S2]... et limites documentaires.
 - Corroboration prudente par groupe éditorial, signaux de contradictions à examiner et notes analytiques avec références [S1], [S2]...
 - Historique local des vingt dernières analyses, conservé dans le navigateur sur l’appareil utilisé (non synchronisé entre appareils).
 - Analyse IA à la demande à partir du titre et de l’extrait disponible.
