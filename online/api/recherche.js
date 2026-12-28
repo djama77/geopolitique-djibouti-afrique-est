@@ -2,7 +2,12 @@ const Parser = require("rss-parser");
 const { scoreArticle, canonicalUrl, deduplicate, normalizeItem } = require("./veille");
 const parser = new Parser({ timeout: 8000, headers: { "User-Agent": "GeoDjiboutiAI/0.4" } });
 
-const regionQuery = '(Djibouti OR Ethiopia OR Somalia OR Eritrea OR Somaliland OR "Horn of Africa" OR "Red Sea" OR "Gulf of Aden")';
+const regionQuery = '(Djibouti OR Ethiopia OR Somalia OR Eritrea OR Somaliland OR "Horn of Africa" OR "Red Sea" OR "Gulf of Aden" OR جيبوتي OR إثيوبيا OR الصومال OR إريتريا OR ኢትዮጵያ OR ሶማሊያ OR Jabuuti OR Itoobiya OR Soomaaliya)';
+const LANGUAGE_ALIASES = { english: "en", french: "fr", arabic: "ar", somali: "so", amharic: "am", swahili: "sw", kiswahili: "sw" };
+function normalizeLanguage(value) {
+  const raw = String(value || "").trim().toLowerCase();
+  return LANGUAGE_ALIASES[raw] || raw;
+}
 function parseDate(value) {
   if (!value) return "";
   const match = String(value).match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/);
@@ -12,11 +17,11 @@ function mapArticle(item) {
   const lien = canonicalUrl(item.url);
   const titre = String(item.title || "").trim();
   if (!lien || !titre) return null;
-  const language = String(item.language || "");
-  if (language && !["English", "French", "Somali", "Arabic"].includes(language)) return null;
+  const language = normalizeLanguage(item.language);
+  if (language && !["en", "fr", "so", "ar", "am", "sw"].includes(language)) return null;
   const relevance = scoreArticle({ title: titre, description: "" });
   if (!relevance.score) return null;
-  return { titre, lien, date: parseDate(item.seendate), description: "", source: item.domain || "Presse internationale (GDELT)", topics: relevance.topics, score: relevance.score, priority: relevance.djibouti ? "Djibouti" : "Régional", langue: language, source_status: "À vérifier" };
+  return { titre, lien, date: parseDate(item.seendate), description: "", source: item.domain || "Presse internationale (GDELT)", topics: relevance.topics, score: relevance.score, priority: relevance.djibouti ? "Djibouti" : "Régional", langue: language || "und", language: language || "und", source_status: "À vérifier" };
 }
 function extractPublisher(rawTitle) {
   const title = String(rawTitle || "").trim();
@@ -98,3 +103,4 @@ module.exports.parseDate = parseDate;
 module.exports.mapArticle = mapArticle;
 module.exports.googleNewsFallback = googleNewsFallback;
 module.exports.extractPublisher = extractPublisher;
+module.exports.normalizeLanguage = normalizeLanguage;
