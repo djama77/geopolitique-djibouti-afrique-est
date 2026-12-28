@@ -33,7 +33,7 @@ Djibouti, Éthiopie, Somalie, Érythrée, Kenya, Soudan et espaces maritimes de 
 | Lot | Contenu | État |
 |---|---|---|
 | 0 | Vérification du dépôt, branche dédiée, contrat de données et règles d'intégration | Terminé |
-| 1 | Adaptateur du Scraping Engine : RSS/HTML autorisé, langues, provenance | En cours — normalisation raccordée au flux RSS existant |
+| 1 | Adaptateur du Scraping Engine : RSS/HTML autorisé, langues, provenance | Implémentation initiale — 8 flux configurés, tests en cours, disponibilité réelle à confirmer |
 | 2 | Adaptateur OSINT Monitor : pipeline et processeurs réutilisables | À faire |
 | 3 | Normalisation, dédoublonnage intersources et catalogue des sources | À faire |
 | 4 | Persistance et migrations, après validation du backend existant | À faire |
@@ -61,3 +61,13 @@ Les deux archives fournies ne contiennent pas de fichier de licence identifiable
 La liste de sources du Scraping Engine contient des médias de plusieurs pays et régions qui ne relèvent pas tous du périmètre prioritaire de GeoDjibouti AI. Elle ne sera pas importée automatiquement : chaque source devra être qualifiée (pertinence régionale, langue, URL RSS réelle, disponibilité, conditions d'accès et réutilisation).
 
 OSINT Monitor est développé autour d'une pile Python et de services additionnels, tandis que la version en ligne de GeoDjibouti est actuellement une application Node.js/Vercel. Les processeurs seront donc portés ou exposés derrière une frontière de service séparée uniquement après validation du besoin, de la sécurité et du coût opérationnel.
+
+## Lot 1 — catalogue régional et multilingue
+
+Le catalogue régional est ajouté dans `online/api/lib/regional-sources.js`. Il distingue les huit flux activés pour l'essai progressif, les autres sources candidates et les deux sources amhariques pour lesquelles une URL RSS doit encore être confirmée.
+
+Langues normalisées par le contrat : français (`fr`), anglais (`en`), arabe (`ar`), somali (`so`), amharique (`am`) et swahili/kiswahili (`sw`). Les langues déclarées par le flux sont transmises au modèle commun ; les termes régionaux sont étendus aux écritures arabe et éthiopienne ainsi qu'à des termes somalis et swahilis.
+
+La collecte est limitée à huit requêtes simultanées pour éviter de solliciter sans contrôle un grand nombre de sites. Les sources candidates ne sont pas réputées validées : chaque flux peut être indisponible et son erreur est isolée sans bloquer les autres. La validation opérationnelle doit mesurer les réponses RSS réelles, la pertinence des articles et les conditions d'accès avant de déclarer les sources fiables.
+
+**Limite connue :** la prise en charge du code langue amharique est prête, mais aucun flux amharique n'est activé tant qu'une URL RSS adaptée n'a pas été vérifiée.
