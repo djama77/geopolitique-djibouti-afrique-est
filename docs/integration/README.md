@@ -35,8 +35,8 @@ Djibouti, Éthiopie, Somalie, Érythrée, Kenya, Soudan et espaces maritimes de 
 | 0 | Vérification du dépôt, branche dédiée, contrat de données et règles d'intégration | Terminé |
 | 1 | Adaptateur du Scraping Engine : RSS/HTML autorisé, langues, provenance | Implémentation initiale — 8 flux configurés, tests en cours, disponibilité réelle à confirmer |
 | 2 | Adaptateur OSINT Monitor : pipeline et processeurs réutilisables | Terminé — moteur JS raccordé, 45 tests réussis |
-| 3 | Normalisation, dédoublonnage intersources et catalogue des sources | Implémentation initiale — corroboration, contradictions candidates et notes sourcées ; tests en cours |
-| 4 | Persistance et migrations, après validation du backend existant | À faire |
+| 3 | Normalisation, dédoublonnage intersources et catalogue des sources | Terminé — corroboration prudente, contradictions candidates et notes sourcées ; 52 tests réussis |
+| 4 | Persistance et migrations, après validation du backend existant | En cours — audit du stockage existant et proposition de schéma, sans migration exécutée |
 | 5 | Entités, événements, relations et corroboration | À faire |
 | 6 | API et raccordement progressif à l'interface GeoDjibouti | À faire |
 | 7 | Tests, sécurité, documentation et recette | À faire |
@@ -94,3 +94,9 @@ Les contradictions sont des signaux candidats détectés à partir de formulatio
 Les notes analytiques doivent contenir des références stables (S1, S2...), les URL, dates, éditeurs, extraits réellement disponibles et les limites documentaires. Les titres et extraits RSS ne seront jamais présentés comme une lecture intégrale des articles.
 
 Le lot 3 ajoute également un identifiant de groupe éditorial au catalogue. Les différentes éditions linguistiques de BBC sont ainsi regroupées sous un même groupe pour éviter de les compter comme plusieurs éditeurs indépendants. L'API d'analyse renvoie désormais une liste de références [S1], [S2]... et filtre les publications associées vers des domaines autorisés.
+
+## Lot 4 — audit préalable de la persistance
+
+Avant d'ajouter une base de données, l'architecture existante est contrôlée : application Vercel/Node.js, API serverless et stockage navigateur déjà utilisé par le prototype. Aucune base relationnelle n'est actuellement déclarée dans les dépendances du sous-projet en ligne.
+
+Le schéma cible sera proposé sans exécution de migration et sans supposer qu'un service PostgreSQL est déjà provisionné. Les migrations ne seront activées qu'après validation du moteur, de l'environnement, des variables de connexion et de la stratégie de sauvegarde.
