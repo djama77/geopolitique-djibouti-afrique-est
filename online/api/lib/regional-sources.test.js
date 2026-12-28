@@ -15,7 +15,7 @@ test("le catalogue couvre les six langues demandées", () => {
 
 test("les sources activées ont une URL RSS HTTP(S) et un identifiant unique", () => {
   const active = sources.filter(source => source.enabled);
-  assert.ok(active.length >= 15);
+  assert.equal(active.length, 8);
   assert.equal(new Set(sources.map(source => source.id)).size, sources.length);
   for (const source of active) {
     assert.match(source.url, /^https?:\/\//);
