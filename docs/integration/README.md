@@ -36,7 +36,7 @@ Djibouti, Éthiopie, Somalie, Érythrée, Kenya, Soudan et espaces maritimes de 
 | 1 | Adaptateur du Scraping Engine : RSS/HTML autorisé, langues, provenance | Implémentation initiale — 8 flux configurés, tests en cours, disponibilité réelle à confirmer |
 | 2 | Adaptateur OSINT Monitor : pipeline et processeurs réutilisables | Terminé — moteur JS raccordé, 45 tests réussis |
 | 3 | Normalisation, dédoublonnage intersources et catalogue des sources | Terminé — corroboration prudente, contradictions candidates et notes sourcées ; 52 tests réussis |
-| 4 | Persistance et migrations, après validation du backend existant | En cours — audit du stockage existant et proposition de schéma, sans migration exécutée |
+| 4 | Persistance et migrations, après validation du backend existant | Préparé — schéma versionné et 3 tests statiques réussis ; base non provisionnée, migration non exécutée |
 | 5 | Entités, événements, relations et corroboration | À faire |
 | 6 | API et raccordement progressif à l'interface GeoDjibouti | À faire |
 | 7 | Tests, sécurité, documentation et recette | À faire |
@@ -100,3 +100,9 @@ Le lot 3 ajoute également un identifiant de groupe éditorial au catalogue. Les
 Avant d'ajouter une base de données, l'architecture existante est contrôlée : application Vercel/Node.js, API serverless et stockage navigateur déjà utilisé par le prototype. Aucune base relationnelle n'est actuellement déclarée dans les dépendances du sous-projet en ligne.
 
 Le schéma cible sera proposé sans exécution de migration et sans supposer qu'un service PostgreSQL est déjà provisionné. Les migrations ne seront activées qu'après validation du moteur, de l'environnement, des variables de connexion et de la stratégie de sauvegarde.
+
+## Lot 5 — raccordement du tableau de bord
+
+Le tableau de bord conservera la liste des articles et l'historique local existants. Un espace distinct affichera les événements candidats, le nombre de groupes éditoriaux, les contradictions potentielles et les références sources. La sélection d'un événement ouvrira un dossier de lecture avec les publications associées et les limites de l'analyse.
+
+Les événements issus de la recherche presse internationale devront utiliser le même contrat de traitement que ceux des flux RSS. Aucun contenu d'article intégral ne sera inventé ou présenté si seul un extrait est disponible.
