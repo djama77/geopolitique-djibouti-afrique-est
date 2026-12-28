@@ -33,7 +33,7 @@ Djibouti, Éthiopie, Somalie, Érythrée, Kenya, Soudan et espaces maritimes de 
 | Lot | Contenu | État |
 |---|---|---|
 | 0 | Vérification du dépôt, branche dédiée, contrat de données et règles d'intégration | Terminé |
-| 1 | Adaptateur du Scraping Engine : RSS/HTML autorisé, langues, provenance | Implémentation initiale — 8 flux configurés, tests en cours, disponibilité réelle à confirmer |
+| 1 | Adaptateur du Scraping Engine : RSS/HTML autorisé, langues, provenance | Intégré — 8 flux activés pour essai, disponibilité réelle à confirmer ; aucun flux amharique activé |
 | 2 | Adaptateur OSINT Monitor : pipeline et processeurs réutilisables | Terminé — moteur JS raccordé, 45 tests réussis |
 | 3 | Normalisation, dédoublonnage intersources et catalogue des sources | Terminé — corroboration prudente, contradictions candidates et notes sourcées ; 52 tests réussis |
 | 4 | Persistance et migrations, après validation du backend existant | Préparé — schéma versionné et 3 tests statiques réussis ; base non provisionnée, migration non exécutée |
@@ -106,3 +106,17 @@ Le schéma cible sera proposé sans exécution de migration et sans supposer qu'
 Le tableau de bord conservera la liste des articles et l'historique local existants. Un espace distinct affichera les événements candidats, le nombre de groupes éditoriaux, les contradictions potentielles et les références sources. La sélection d'un événement ouvrira un dossier de lecture avec les publications associées et les limites de l'analyse.
 
 Les événements issus de la recherche presse internationale devront utiliser le même contrat de traitement que ceux des flux RSS. Aucun contenu d'article intégral ne sera inventé ou présenté si seul un extrait est disponible.
+
+## Bilan de la première intégration des cinq volets demandés
+
+Les cinq volets ont maintenant une première implémentation dans la branche dédiée :
+
+1. Catalogue et collecte régionale multilingue.
+2. Dédoublonnage, résolution d'entités et événements candidats.
+3. Corroboration prudente, signaux de contradictions et notes sourcées.
+4. Schéma PostgreSQL versionné et documentation de migration, sans exécution.
+5. API et tableau de bord : liste des événements, publications, groupes éditoriaux, contradictions potentielles et analyse d'un dossier.
+
+Le contrôle automatisé le plus récent réussit avec 55 tests sur 55. Ce contrôle vérifie la syntaxe, les fonctions et la structure statique du schéma ; il ne remplace pas une recette navigateur Android/desktop, une vérification en direct de chaque flux RSS ni un test PostgreSQL réel.
+
+Aucune fusion n'est autorisée à ce stade. La PR reste en brouillon jusqu'à revue des changements et recette opérationnelle.
